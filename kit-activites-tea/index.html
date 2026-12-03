@@ -88,6 +88,21 @@ header.site{position:sticky; top:0; z-index:60; background:var(--paper); border-
 .hero-card-mini{position:absolute; left:-14px; bottom:-20px; background:#fff; color:#1B2233; border:3px solid #1B2233; border-radius:16px; box-shadow:5px 5px 0 #1B2233; padding:11px 16px; font-weight:900; font-size:.92rem; transform:rotate(-2deg); z-index:3}
 .hero-card-mini b{color:var(--orange-d)}
 
+/* ---------- Character videos (hero) ---------- */
+.charvideo{background:#10182E; color:#fff; border:3px solid #1B2233; border-radius:26px; box-shadow:10px 10px 0 #1B2233; overflow:hidden; transform:rotate(1.2deg)}
+.charvideo-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; background:#1B2233; color:#FFF7E8; font-family:"Fredoka",sans-serif; font-weight:600; font-size:.92rem}
+.charvideo-top .live-dot{display:inline-flex; align-items:center; gap:7px}
+.charvideo-top .live-dot::before{content:""; width:9px; height:9px; border-radius:50%; background:#FF5A26}
+.charvideo-top .dur{font-family:"Nunito",sans-serif; font-weight:900; font-size:.78rem; background:rgba(255,255,255,.14); border-radius:999px; padding:3px 10px; white-space:nowrap}
+.charvideo video{width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000}
+.charvideo-controls{padding:13px 14px 15px; background:#fff; color:#1B2233; border-top:3px solid #1B2233}
+.charvideo-now{font-weight:900; font-size:.98rem; line-height:1.3; margin:0 0 4px}
+.charvideo-now small{display:block; color:#4A5268; font-weight:800; font-size:.88rem}
+.charvideo-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
+.charvideo-chips{display:flex; flex-wrap:wrap; gap:7px; flex:1}
+.cv-chip{border:2.5px solid #1B2233; background:#FFF7E8; color:#1B2233; border-radius:999px; padding:6px 11px; font-weight:900; font-size:.8rem; cursor:pointer; min-height:38px}
+.cv-chip[aria-current="true"]{background:#1B2233; color:#fff}
+
 /* counters */
 .counters{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; max-width:560px}
 .counter{background:#fff; color:#1B2233; border:3px solid #1B2233; border-radius:16px; box-shadow:5px 5px 0 #1B2233; padding:12px 8px; text-align:center}
@@ -302,8 +317,9 @@ footer{padding:34px 0 110px; background:var(--paper)}
         <p class="hero-sub">Jeux, repérage visuel, graphisme, association et routines ludiques — classés par niveau et par type d'activité, en format A4, avec un pas à pas visuel simple à suivre.</p>
         <div class="hero-ctas">
           <a class="btn btn-buy" data-checkout href="#checkout-pending-funil-b3">📥 Télécharger le kit — 17 €</a>
-          <a class="btn btn-ghost" href="#apercu">Voir les fiches ↓</a>
+          <button class="btn btn-ghost" type="button" id="heroVideoBtn">▶ Voir les enfants en action</button>
         </div>
+        <p class="hero-note" style="margin-top:10px">🎬 Les personnages montrent le kit en action : une maman et son enfant font les fiches, une mamie feuillette les livrets, les enfants colorient, jouent, construisent un avion en carton et montent une petite voiture. Les vidéos seront ajoutées ici dès leur mise en ligne.</p>
         <p class="hero-note">Paiement unique. Aucun abonnement. Vous imprimez chaque fiche autant de fois que vous voulez.</p>
         <div class="counters" aria-label="Le kit en chiffres">
           <div class="counter"><b><span data-count="100">0</span></b><span>fiches PDF</span></div>
@@ -320,7 +336,25 @@ footer{padding:34px 0 110px; background:var(--paper)}
       <div class="hero-visual">
         <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#FF5A26" stroke="#1B2233" stroke-width="3"/><text font-family="Fredoka,sans-serif" font-size="12.5" font-weight="600" fill="#fff" letter-spacing="2.5"><textPath href="#circ">100 FICHES • 17 € • 100 FICHES • 17 € •</textPath></text></svg>
         <div class="sticker-price" aria-hidden="true"><b>17 €</b><span>le kit complet</span></div>
-        <div class="hero-img"><img src="assets/mockup-dispositivos.webp" alt="Le kit de fiches affiché sur tablette et la couverture sur téléphone" width="1200" height="800"></div>
+
+        <div class="charvideo" id="video-personnages" aria-label="Images des personnages qui utilisent le kit">
+          <div class="charvideo-top"><span class="live-dot">LES PERSONNAGES EN IMAGES</span><span class="dur">6 moments • tous les personnages en action</span></div>
+          <img id="heroVideo" src="assets/criancas-1.webp" alt="Une maman et son enfant font les fiches du kit à la maison" style="width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000">
+          <div class="charvideo-controls">
+            <p class="charvideo-now"><span id="cvTitle">Avec maman : on fait les fiches</span><small id="cvSub">Tracés, formes et labyrinthes sur les fiches imprimées, guidée en douceur.</small></p>
+            <div class="charvideo-row">
+              <div class="charvideo-chips" role="group" aria-label="Choisir un moment avec les personnages">
+                <button class="cv-chip" type="button" aria-current="true"  data-poster="assets/criancas-1.webp" data-title="Avec maman : on fait les fiches" data-sub="Tracés, formes et labyrinthes sur les fiches imprimées, guidée en douceur.">👩‍👧 Avec maman</button>
+                <button class="cv-chip" type="button" aria-current="false"  data-poster="assets/kit-ebook.webp" data-title="Avec mamie : on feuillette les livrets" data-sub="Formes à retrouver, fruits à associer et cartes memory à retourner.">📚 Livrets</button>
+                <button class="cv-chip" type="button" aria-current="false"  data-poster="assets/ilu-1.webp" data-title="Les enfants colorient" data-sub="De grands dessins à colorier : soleil, fleur, poisson et ballon, aux crayons de couleur.">🎨 Coloriage</button>
+                <button class="cv-chip" type="button" aria-current="false"  data-poster="assets/kit-activite-3.webp" data-title="Les enfants jouent ensemble" data-sub="La grande tour de cubes entre copains : empiler, équilibrer, recommencer en riant.">🧱 Jeux</button>
+                <button class="cv-chip" type="button" aria-current="false"  data-poster="assets/kit-activite-1.webp" data-title="On construit un avion en carton" data-sub="Découper le fuselage et les ailes, assembler, décorer : le projet des petits ingénieurs.">✈️ Avion</button>
+                <button class="cv-chip" type="button" aria-current="false"  data-poster="assets/kit-activite-2.webp" data-title="On monte une petite voiture en bois" data-sub="Trier les pièces, fixer les roues une par une, puis tester si elle roule droit.">🚗 Voiture</button>
+              </div>
+              <a class="btn btn-buy btn-small" href="#offre">17 € →</a>
+            </div>
+          </div>
+        </div>
         <div class="hero-card-mini">⭐ Soit <b>0,17 € par fiche</b>, à réimprimer à volonté</div>
       </div>
     </div>
@@ -329,7 +363,7 @@ footer{padding:34px 0 110px; background:var(--paper)}
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>JEUX <i>✦</i></span><span>REPÉRAGE VISUEL <i>✦</i></span><span>GRAPHISME <i>✦</i></span><span>ASSOCIATION <i>✦</i></span><span>ROUTINES LUDIQUES <i>✦</i></span><span>AVION EN CARTON <i>✦</i></span><span>PETITE VOITURE À MONTER <i>✦</i></span><span>JEUX EN VIDÉO <i>✦</i></span><span>FORMAT A4 <i>✦</i></span><span>À IMPRIMER À VOLONTÉ <i>✦</i></span>
+      <span>JEUX <i>✦</i></span><span>LIVRETS PAR NIVEAU <i>✦</i></span><span>DESSINS À COLORIER <i>✦</i></span><span>REPÉRAGE VISUEL <i>✦</i></span><span>GRAPHISME <i>✦</i></span><span>ASSOCIATION <i>✦</i></span><span>ROUTINES LUDIQUES <i>✦</i></span><span>ENFANTS EN ACTION <i>✦</i></span><span>AVION EN CARTON <i>✦</i></span><span>PETITE VOITURE À MONTER <i>✦</i></span><span>JEUX EN IMAGES <i>✦</i></span><span>FORMAT A4 <i>✦</i></span><span>À IMPRIMER À VOLONTÉ <i>✦</i></span>
     </div>
   </div>
 
@@ -366,6 +400,11 @@ footer{padding:34px 0 110px; background:var(--paper)}
           <div class="icon icon-orange" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B2233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
           <h3>Routines ludiques</h3>
           <p>Des séquences visuelles du quotidien à remettre dans l'ordre et à rejouer, étape par étape.</p>
+        </article>
+        <article class="content-card c-pink">
+          <div class="icon icon-pink" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B2233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M5 20h14"/></svg></div>
+          <h3>Dessins à colorier</h3>
+          <p>De grands dessins simples à colorier, libres ou guidés par un modèle en couleur — le moment calme de la journée — comme les enfants en haut de page.</p>
         </article>
       </div>
     </div>
@@ -433,11 +472,50 @@ footer{padding:34px 0 110px; background:var(--paper)}
   <section class="videos-sec" id="videos">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">🧱 On joue, on construit !</span>
-        <h2>Des enfants qui jouent, bricolent et construisent</h2>
-        <p>Les fiches donnent le départ, puis les mains prennent le relais : découper, assembler, visser, empiler. Regardez ces idées de jeux et de petites constructions à refaire à la maison, dans le même esprit que le kit.</p>
+        <span class="kicker">🧱 Tous les moments réunis</span>
+        <h2>Les 6 moments des personnages, au même endroit</h2>
+        <p>Voici tous les moments réunis sur cette page : les fiches avec maman, les livrets avec mamie, le coloriage, les jeux, l'avion en carton et la petite voiture à monter. Les fiches donnent le départ, puis les mains prennent le relais : tracer, colorier, découper, assembler, empiler.</p>
       </div>
       <div class="videos-grid">
+        <article class="video-card">
+          <img class="video-poster-img" src="assets/criancas-1.webp" alt="Image : une maman et son enfant font les fiches du kit à la maison" loading="lazy">
+          <div class="video-body">
+            <span class="video-tag" style="background:#FFE98A">👩‍👧 Avec maman</span>
+            <h3>Avec maman : on fait les fiches</h3>
+            <p>Tracés, formes et labyrinthes sur les fiches imprimées, guidée en douceur, à la maison.</p>
+            <ol class="video-steps">
+              <li><span class="vs-n" style="background:var(--yellow)">1</span> Imprimer la fiche du jour, au format A4</li>
+              <li><span class="vs-n" style="background:#FFA8C8">2</span> Suivre le tracé et retrouver les bonnes formes</li>
+              <li><span class="vs-n" style="background:#7FB0FF">3</span> Entourer, coller… et recommencer en souriant</li>
+            </ol>
+          </div>
+        </article>
+        <article class="video-card">
+          <img class="video-poster-img" src="assets/kit-ebook.webp" alt="Image : une grand-mère et un enfant feuillettent les livrets du kit" loading="lazy">
+          <div class="video-body">
+            <span class="video-tag" style="background:#DCEBFF">📚 Livrets par niveau</span>
+            <h3>Avec mamie : on feuillette les livrets</h3>
+            <p>Formes à retrouver, fruits à associer et cartes memory à retourner, page après page.</p>
+            <ol class="video-steps">
+              <li><span class="vs-n" style="background:var(--yellow)">1</span> Choisir un livret selon le niveau de l'enfant</li>
+              <li><span class="vs-n" style="background:#FFA8C8">2</span> Retrouver la forme et le fruit demandés</li>
+              <li><span class="vs-n" style="background:#7FB0FF">3</span> Retourner les cartes memory et trouver les paires</li>
+            </ol>
+          </div>
+        </article>
+        <article class="video-card">
+          <img class="video-poster-img" src="assets/ilu-1.webp" alt="Image : deux enfants colorient de grands dessins" loading="lazy">
+          <div class="video-body">
+            <span class="video-tag" style="background:#FFE0EC">🎨 Dessins à colorier</span>
+            <h3>Les enfants colorient</h3>
+            <p>De grands dessins simples à colorier : soleil, fleur, poisson et ballon, aux crayons de couleur — le moment calme de la journée.</p>
+            <ol class="video-steps">
+              <li><span class="vs-n" style="background:var(--yellow)">1</span> Choisir un grand dessin à colorier</li>
+              <li><span class="vs-n" style="background:#FFA8C8">2</span> Colorier librement, ou suivre le modèle en couleur</li>
+              <li><span class="vs-n" style="background:#7FB0FF">3</span> Afficher la création bien en vue à la maison</li>
+            </ol>
+          </div>
+        </article>
         <article class="video-card">
           <img class="video-poster-img" src="assets/kit-activite-1.webp" alt="Image : des enfants construisent un avion en carton" loading="lazy">
           <div class="video-body">
@@ -479,7 +557,7 @@ footer{padding:34px 0 110px; background:var(--paper)}
         </article>
       </div>
       <div class="videos-cta"><a class="btn btn-buy" data-checkout href="#checkout-pending-funil-b3">Je veux les 100 fiches pour jouer — 17 € →</a></div>
-      <p class="videos-note">Idées de jeux et de petites constructions à refaire à la maison, dans le même esprit que le kit : manipuler, assembler, essayer. Les constructions se font avec le matériel que vous avez déjà à la maison — carton, cubes, petite voiture en bois — et les fiches du kit donnent des idées de jeux à imprimer chaque jour.</p>
+      <p class="videos-note">Les vidéos des personnages seront ajoutées ici dès leur mise en ligne. En attendant, voici les images : des idées de jeux et de petites constructions à refaire à la maison, dans le même esprit que le kit. Les constructions se font avec le matériel que vous avez déjà à la maison — carton, cubes, petite voiture en bois — et les fiches du kit donnent le départ.</p>
     </div>
   </section>
 
@@ -703,6 +781,33 @@ footer{padding:34px 0 110px; background:var(--paper)}
       }
     });
   });
+})();
+
+// Character images (hero) — the 6 MP4s are not on the live site yet (binary
+// files cannot be pushed via the GitHub connector), so chips swap posters.
+(function(){
+  var img = document.getElementById('heroVideo');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.cv-chip'));
+  var title = document.getElementById('cvTitle');
+  var sub = document.getElementById('cvSub');
+  var heroBtn = document.getElementById('heroVideoBtn');
+  if(!img) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-current','false'); });
+      chip.setAttribute('aria-current','true');
+      img.setAttribute('src', chip.getAttribute('data-poster'));
+      title.textContent = chip.getAttribute('data-title');
+      sub.textContent = chip.getAttribute('data-sub');
+    });
+  });
+  if(heroBtn){
+    heroBtn.addEventListener('click', function(){
+      var el = document.getElementById('video-personnages');
+      if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    });
+  }
 })();
 
 
