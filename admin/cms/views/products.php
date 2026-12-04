@@ -10,6 +10,7 @@ declare(strict_types=1);
  */
 
 use FazendoEmCasa\Cms\Core\Auth;
+use FazendoEmCasa\Cms\Core\Csrf;
 use FazendoEmCasa\Cms\Core\Db;
 
 require_once dirname(__DIR__) . '/bootstrap.php';
@@ -22,9 +23,16 @@ if (!Auth::check()) {
 if (!Db::connected() || !Db::tableExists('cms_products')) {
     http_response_code(503);
     header('Content-Type: text/html; charset=utf-8');
+    $token = Csrf::token();
     echo '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Produtos — configuração pendente</title>';
-    echo '<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:80px auto;padding:0 24px}code{background:#f3f3f3;padding:2px 6px;border-radius:4px}</style></head><body>';
-    echo '<h1>Configuração pendente</h1><p>Corre no servidor:</p><pre><code>php admin/cms/bin/migrate.php</code></pre>';
+    echo '<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:80px auto;padding:0 24px}code{background:#f3f3f3;padding:2px 6px;border-radius:4px}button{padding:10px 18px;font:inherit;cursor:pointer}#msg{margin-top:16px;white-space:pre-wrap}</style></head><body>';
+    echo '<h1>Configuração pendente</h1>';
+    echo '<p>As tabelas do CMS ainda não foram criadas neste servidor. Podes aplicar as migrations aqui mesmo, sem SSH:</p>';
+    echo '<button type="button" id="btn-migrate">Aplicar migrations agora</button>';
+    echo '<p id="msg"></p>';
+    echo '<p>Ou corre no servidor:</p><pre><code>php admin/cms/bin/migrate.php</code></pre>';
+    echo '<p>Depois recarrega esta página. Os produtos Treino (14,90 €) e Kit TEA (17 €) são semeados pela migration de produtos.</p>';
+    echo '<script>document.getElementById("btn-migrate").addEventListener("click",function(){var b=this,m=document.getElementById("msg");b.disabled=true;m.textContent="A aplicar…";fetch("/admin/api/cms-migrate.php",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":"' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '"}}).then(function(r){return r.json();}).then(function(d){m.textContent=d.ok?(d.message||"OK"):"Erro: "+(d.error||"");if(d.ok){setTimeout(function(){location.reload();},1200);}}).catch(function(e){m.textContent="Erro: "+e.message;}).finally(function(){b.disabled=false;});});</script>';
     echo '</body></html>';
     exit;
 }

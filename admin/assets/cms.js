@@ -4,6 +4,9 @@
  * Central de Projetos — front-end.
  * Todo dado vem da API /admin/api/cms-projects.php.
  * Nenhum caminho de arquivo é montado no cliente.
+ *
+ * Pasta vazia = página inicial na raiz do site (Treino / "28 Dias em
+ * Casa"). O slug vem do nome nesse caso.
  */
 (function () {
   var API = "/admin/api/cms-projects.php";
@@ -41,9 +44,11 @@
       opts.headers["X-CSRF-Token"] = state.csrf;
     }
     return fetch(API + path, opts).then(function (r) {
-      return r.json().then(function (data) {
-        if (!r.ok) {
-          var err = new Error(data.error || "Erro " + r.status);
+      return r.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (!r.ok || !data || !data.ok) {
+          var err = new Error((data && data.error) || ("Erro " + r.status));
           err.status = r.status;
           err.data = data;
           throw err;
@@ -71,13 +76,14 @@
     var active = p.status === "active";
     var scanned = p.last_scan_at ? "Mapeado" : "Não mapeado";
     var st = state.stats[Number(p.id)] || { pages: 0, elements: 0, images: 0 };
+    var pathLabel = String(p.rel_path || "") === "" ? "(raiz — página inicial)" : esc(p.rel_path) + "/";
     return (
       '<article class="cms-project' + (active ? "" : " is-off") + '" data-id="' + p.id + '">' +
         '<div class="cms-project-head">' +
           '<div class="cms-project-logo">' + esc(initials(p.name)) + "</div>" +
           '<div class="cms-project-title">' +
             "<h3>" + esc(p.name) + "</h3>" +
-            '<p class="cms-project-path">' + esc(p.rel_path) + "/</p>" +
+            '<p class="cms-project-path">' + pathLabel + "</p>" +
           "</div>" +
           '<span class="cms-badge ' + (active ? "is-active" : "is-disabled") + '">' +
             '<span class="cms-badge-dot"></span>' + (active ? "Ativo" : "Desativado") +
@@ -178,8 +184,9 @@
       description: $("fp-desc").value.trim()
     };
     if (!id) {
+      // Pasta vazia = página inicial na raiz (Treino). O slug vem do nome.
       payload.rel_path = $("fp-path").value.trim();
-      payload.slug = payload.rel_path;
+      payload.slug = payload.rel_path !== "" ? payload.rel_path : payload.name;
     }
     var btn = $("fp-submit");
     btn.disabled = true;
@@ -221,11 +228,12 @@
         if (c.already_registered) tags.push('<span class="cms-badge is-active">Já cadastrado</span>');
         else tags.push('<span class="cms-badge is-new">Novo</span>');
 
+        var pathLabel = String(c.rel_path || "") === "" ? "(raiz — página inicial)" : esc(c.rel_path) + "/";
         return (
           '<div class="cms-discover-row">' +
             '<div class="cms-discover-info">' +
               "<strong>" + esc(c.name) + "</strong>" +
-              "<small>" + esc(c.rel_path) + "/" + esc(c.entrypoint) + "</small>" +
+              "<small>" + pathLabel + esc(c.entrypoint) + "</small>" +
               '<div class="cms-discover-tags">' + tags.join("") + "</div>" +
             "</div>" +
             (c.already_registered
@@ -242,7 +250,7 @@
   function addFromDiscovery(relPath, name) {
     api("", {
       method: "POST",
-      body: { slug: relPath, name: name, rel_path: relPath, base_url: "" }
+      body: { slug: relPath !== "" ? relPath : name, name: name, rel_path: relPath, base_url: "" }
     }).then(function () {
       alertMsg("Projeto cadastrado: " + name, "ok");
       runDiscover();

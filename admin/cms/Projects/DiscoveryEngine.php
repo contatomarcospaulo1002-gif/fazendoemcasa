@@ -12,6 +12,8 @@ use FazendoEmCasa\Cms\Core\PathGuard;
  *
  * Percorre APENAS a raiz autorizada, um nível de profundidade, e
  * identifica pastas que parecem projetos (têm um arquivo de entrada).
+ * A própria raiz (index.html na raiz = página inicial / Treino) é
+ * também um candidato, com rel_path vazio.
  *
  * Nunca:
  *  - sai da raiz autorizada;
@@ -49,12 +51,29 @@ final class DiscoveryEngine
     public function scan(ProjectLookup $repo): array
     {
         $root = $this->guard->root();
-        $entries = @scandir($root);
-        if ($entries === false) {
-            return [];
+        $candidates = [];
+
+        // A própria raiz é um projeto (página inicial / Treino).
+        $rootEntrypoint = $this->findEntrypoint($root);
+        if ($rootEntrypoint !== null) {
+            $existing = $repo->findByPath('');
+            $candidates[] = [
+                'rel_path' => '',
+                'name' => 'Página inicial',
+                'entrypoint' => $rootEntrypoint,
+                'has_assets' => is_dir($root . DIRECTORY_SEPARATOR . 'assets'),
+                'asset_count' => $this->countFiles($root . DIRECTORY_SEPARATOR . 'assets'),
+                'file_count' => $this->countFiles($root),
+                'already_registered' => $existing !== null,
+                'project_id' => $existing !== null ? (int) $existing['id'] : null,
+            ];
         }
 
-        $candidates = [];
+        $entries = @scandir($root);
+        if ($entries === false) {
+            return $candidates;
+        }
+
         foreach ($entries as $entry) {
             if ($entry === '.' || $entry === '..') {
                 continue;

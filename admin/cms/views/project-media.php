@@ -32,12 +32,14 @@ $projectPath = htmlspecialchars((string) ($projectPath ?? ''), ENT_QUOTES, 'UTF-
     <div class="cms-top-actions">
       <a class="cms-btn cms-btn-ghost" href="/admin/cms-project.php?id=<?= (int) $projectId ?>">← Projeto</a>
       <button type="button" class="cms-btn cms-btn-ghost" id="btn-reindex">Reindexar usos</button>
-      <label class="cms-btn cms-btn-primary" for="file-input">Enviar imagem</label>
-      <input type="file" id="file-input" accept="image/*" multiple hidden>
+      <label class="cms-btn cms-btn-primary" for="file-input">Enviar mídia</label>
+      <input type="file" id="file-input" accept="image/*,video/mp4,video/webm" multiple hidden>
     </div>
   </header>
 
   <div id="cms-alert" class="cms-alert" hidden></div>
+
+  <p class="cms-hint">Imagens e vídeos do projeto (MP4/WebM até 12 MB). Os vídeos do Kit TEA entram aqui, na categoria vídeo.</p>
 
   <div class="cms-media-toolbar">
     <input type="search" id="media-filter" class="cms-input" placeholder="Filtrar por nome…">
@@ -66,7 +68,7 @@ $projectPath = htmlspecialchars((string) ($projectPath ?? ''), ENT_QUOTES, 'UTF-
 <script>
   window.CMS_PROJECT_ID = <?= (int) $projectId ?>;
 </script>
-<script src="/admin/assets/cms-media-core.js?v=20261116g"></script>
-<script src="/admin/assets/cms-media-grid.js?v=20261116g"></script>
+<script src="/admin/assets/cms-media-core.js?v=20261118c"></script>
+<script src="/admin/assets/cms-media-grid.js?v=20261118c"></script>
 </body>
 </html>

@@ -24,6 +24,10 @@ file_put_contents($tmp . '/real.png', $png);
 $gif = base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
 file_put_contents($tmp . '/real.gif', $gif);
 
+/** MP4 mínimo real (caixa ftyp): o finfo deteta video/mp4. */
+$mp4 = hex2bin('000000186674797069736f6d0000000069736f6d69736f326d7034310000000866726565000000006d64617400000000');
+file_put_contents($tmp . '/real.mp4', $mp4);
+
 /** PHP disfarçado de PNG. */
 file_put_contents($tmp . '/evil.png', '<?php system($_GET["c"]); ?>');
 
@@ -39,7 +43,7 @@ file_put_contents($tmp . '/onload.svg', '<svg xmlns="http://www.w3.org/2000/svg"
 /** SVG com XXE. */
 file_put_contents($tmp . '/xxe.svg', '<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg>&xxe;</svg>');
 
-/** SVG com onload espaçado (evadiu a versão anterior). */
+/** SVG com onload espaçado (regressão do achado de segurança). */
 file_put_contents($tmp . '/onload-space.svg', '<svg xmlns="http://www.w3.org/2000/svg" onload = "alert(1)"><rect/></svg>');
 
 /** SVG com namespace xlink javascript:. */
@@ -68,6 +72,13 @@ $t->group('Upload — GIF real');
 $r = $v->validate($tmp . '/real.gif', 'anim.gif');
 $t->ok('aceite', $r['ok']);
 $t->same('mime gif', 'image/gif', $r['mime']);
+
+$t->group('Upload — MP4 real (vídeo do Kit TEA)');
+$r = $v->validate($tmp . '/real.mp4', 'video-personagens.mp4');
+$t->ok('aceite', $r['ok']);
+$t->same('mime mp4', 'video/mp4', $r['mime']);
+$t->same('extensão derivada', 'mp4', $r['extension']);
+$t->same('sem dimensões de imagem', null, $r['width']);
 
 $t->group('Upload — PHP disfarçado de PNG');
 $r = $v->validate($tmp . '/evil.png', 'foto.png');
@@ -128,11 +139,12 @@ $r = $v->validate($tmp . '/nao-existe.png', 'x.png');
 $t->ok('REJEITADO', !$r['ok']);
 
 $t->group('Upload — limite de tamanho');
-$t->same('limite é 8 MB', 8 * 1024 * 1024, UploadValidator::MAX_BYTES);
+$t->same('limite é 12 MB', 12 * 1024 * 1024, UploadValidator::MAX_BYTES);
 
 $t->group('Upload — tipos permitidos');
 $t->ok('jpeg permitido', isset(UploadValidator::ALLOWED['image/jpeg']));
 $t->ok('webp permitido', isset(UploadValidator::ALLOWED['image/webp']));
+$t->ok('mp4 permitido', isset(UploadValidator::ALLOWED['video/mp4']));
 $t->ok('php NÃO permitido', !in_array('php', UploadValidator::ALLOWED, true));
 $t->ok('html NÃO permitido', !isset(UploadValidator::ALLOWED['text/html']));
 

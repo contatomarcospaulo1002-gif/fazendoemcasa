@@ -21,6 +21,16 @@
     });
   }
 
+  /* Miniatura: <video> para vídeo, <img> para imagem. */
+  function thumbHtml(m) {
+    var src = M.esc(m.url || ('/' + m.rel_path));
+    var alt = M.esc(m.alt_text || m.original_name);
+    if (M.isVideo(m)) {
+      return '<video src="' + src + '" muted preload="metadata" playsinline></video>';
+    }
+    return '<img src="' + src + '" alt="' + alt + '" loading="lazy">';
+  }
+
   function renderGrid() {
     var grid = document.getElementById('media-grid');
     var count = document.getElementById('media-count');
@@ -42,7 +52,7 @@
       var uses = Number(m.usage_count) || 0;
       html += '<article class="cms-media-card" data-id="' + Number(m.id) + '">'
         + '<div class="cms-media-thumb">'
-        + '<img src="' + M.esc(m.url || ('/' + m.rel_path)) + '" alt="' + M.esc(m.alt_text || m.original_name) + '" loading="lazy">'
+        + thumbHtml(m)
         + '</div>'
         + '<div class="cms-media-meta">'
         + '<p class="cms-media-name" title="' + M.esc(m.original_name) + '">' + M.esc(m.original_name) + '</p>'
@@ -79,8 +89,11 @@
       if (title) { title.textContent = m.original_name; }
 
       var refs = data.references || [];
+      var preview = M.isVideo(m)
+        ? '<video class="cms-media-detail-img" src="' + M.esc(m.url || ('/' + m.rel_path)) + '" controls preload="metadata" playsinline></video>'
+        : '<img class="cms-media-detail-img" src="' + M.esc(m.url || ('/' + m.rel_path)) + '" alt="' + M.esc(m.original_name) + '">';
       var html = '<div class="cms-media-detail">'
-        + '<img class="cms-media-detail-img" src="' + M.esc(m.url || ('/' + m.rel_path)) + '" alt="' + M.esc(m.original_name) + '">'
+        + preview
         + '<dl class="cms-media-facts">'
         + '<dt>Caminho</dt><dd><code>' + M.esc(m.rel_path) + '</code></dd>'
         + '<dt>Tipo</dt><dd>' + M.esc(m.mime) + '</dd>'
@@ -142,7 +155,7 @@
     var filter = document.getElementById('media-filter');
     if (filter) {
       filter.addEventListener('input', function () {
-        state.filter = filter.value;
+        state.filter = filter.value.trim();
         renderGrid();
       });
     }
