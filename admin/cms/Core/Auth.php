@@ -103,8 +103,22 @@ final class Auth
 
     /**
      * Verifica se o usuário pode operar no projeto (owner/editor).
-     * Sem tabela de permissões ainda, todo admin autenticado pode.
-     * A assinatura já existe para não mudar chamadas na FASE 7.
+     *
+     * Correção do bloqueio "Sem permissão para este projeto": a tabela
+     * cms_users_permissions é criada VAZIA pela FASE 1 e nenhuma
+     * migration semeava linhas para o admin existente. Todo admin com
+     * conta caía no `return false` final — inclusive o dono, que
+     * cadastrou o projeto. Regra agora:
+     *  - sem sessão → false;
+     *  - sessão PIN legada (sem user_id) → true (administrador único);
+     *  - sem tabela de permissões → true (instalação pré-permissões);
+     *  - utilizador SEM NENHUMA linha de permissão → true. É o caso do
+     *    admin único de uma instalação que nunca atribuiu permissões:
+     *    ele é o dono de facto. Assim que houver pelo menos uma linha
+     *    para esse utilizador, passa a valer a regra estrita abaixo;
+     *  - com linhas → só owner/editor (global, project_id NULL, ou
+     *    do projeto). Um viewer, ou um editor de outro projeto, continua
+     *    sem acesso.
      */
     public static function canEditProject(int $projectId): bool
     {
@@ -119,15 +133,38 @@ final class Auth
         if (!Db::tableExists('cms_users_permissions')) {
             return true;
         }
-        $row = Db::one(
-            'SELECT role FROM cms_users_permissions
-             WHERE user_id = :u AND (project_id = :p OR project_id IS NULL)
-             ORDER BY project_id IS NULL ASC LIMIT 1',
+        $rows = Db::all(
+            'SELECT role, project_id FROM cms_users_permissions WHERE user_id = :u',
+            ['u' => $userId]
+        );
+        // Nenhuma permissão atribuída a este utilizador: instalação de
+        // admin único. Tratar como dono até alguém atribuir permissões.
+        if ($rows === []) {
+            return true;
+        }
+        foreach ($rows as $row) {
+            $role = (string) ($row['role'] ?? '');
+            $pid = $row['project_id'] === null ? null : (int) $row['project_id'];
+            if (($pid === null || $pid === $projectId) && in_array($role, ['owner', 'editor'], true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Concede owner a um utilizador (global quando $projectId é null).
+     * Idempotente: não duplica linhas existentes.
+     */
+    public static function grantOwner(int $userId, ?int $projectId = null): void
+    {
+        if (!Db::tableExists('cms_users_permissions')) {
+            return;
+        }
+        Db::exec(
+            'INSERT IGNORE INTO cms_users_permissions (user_id, project_id, role)
+             VALUES (:u, :p, \'owner\')',
             ['u' => $userId, 'p' => $projectId]
         );
-        if ($row === null) {
-            return false;
-        }
-        return in_array((string) $row['role'], ['owner', 'editor'], true);
     }
 }

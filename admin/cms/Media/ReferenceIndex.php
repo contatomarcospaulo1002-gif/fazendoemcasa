@@ -14,6 +14,10 @@ use FazendoEmCasa\Cms\Core\Db;
  * páginas sem que o utilizador saiba. Este índice existe para que a UI
  * mostre o alcance REAL antes de confirmar — e para que a substituição
  * possa ser feita com escopo explícito.
+ *
+ * Robustez: se a tabela cms_media_references ainda não existir (FASE 5
+ * por aplicar), os métodos devolvem vazio em vez de rebentar com uma
+ * exceção — a API de mídia nunca deve devolver corpo vazio ao browser.
  */
 final class ReferenceIndex
 {
@@ -28,6 +32,9 @@ final class ReferenceIndex
      */
     public function rebuild(int $projectId): int
     {
+        if (!Db::tableExists('cms_media_references')) {
+            return 0;
+        }
         Db::exec('DELETE FROM cms_media_references WHERE project_id = :p', ['p' => $projectId]);
 
         $media = [];
@@ -84,6 +91,9 @@ final class ReferenceIndex
      */
     public function forMedia(int $mediaId): array
     {
+        if (!Db::tableExists('cms_media_references')) {
+            return [];
+        }
         $rows = Db::all(
             'SELECT r.page_id, r.element_id, r.ref_path, p.rel_path AS page_path
              FROM cms_media_references r
@@ -104,6 +114,9 @@ final class ReferenceIndex
     /** @return array<int, int> media_id => número de usos */
     public function usageCounts(int $projectId): array
     {
+        if (!Db::tableExists('cms_media_references')) {
+            return [];
+        }
         $out = [];
         foreach (Db::all(
             'SELECT media_id, COUNT(*) AS n FROM cms_media_references
@@ -118,6 +131,12 @@ final class ReferenceIndex
     /** Mídias da biblioteca que não são usadas em nenhuma página. */
     public function unused(int $projectId): array
     {
+        if (!Db::tableExists('cms_media_references')) {
+            return Db::all(
+                'SELECT * FROM cms_media WHERE project_id = :p ORDER BY created_at DESC',
+                ['p' => $projectId]
+            );
+        }
         return Db::all(
             'SELECT m.* FROM cms_media m
              LEFT JOIN cms_media_references r ON r.media_id = m.id

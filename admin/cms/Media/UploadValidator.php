@@ -15,6 +15,11 @@ require_once dirname(__DIR__) . '/_deny-direct.php';
  *
  * Um ficheiro cujo conteúdo não corresponda a um tipo permitido é
  * rejeitado mesmo que o nome seja `foto.png`.
+ *
+ * Vídeo: MP4 e WebM são permitidos (até 12 MB, o mesmo limite do
+ * upload-video.php legado) para a biblioteca de mídia do Kit TEA e
+ * de qualquer produto. Vídeo não tem dimensões lidas por getimagesize;
+ * width/height ficam a null nesse caso.
  */
 final class UploadValidator
 {
@@ -26,10 +31,15 @@ final class UploadValidator
         'image/gif' => 'gif',
         'image/svg+xml' => 'svg',
         'image/avif' => 'avif',
+        'video/mp4' => 'mp4',
+        'video/webm' => 'webm',
     ];
 
-    /** Tamanho máximo aceite (bytes). */
-    public const MAX_BYTES = 8 * 1024 * 1024;
+    /** Tipos de vídeo (sem dimensões de imagem). */
+    public const VIDEO_MIMES = ['video/mp4', 'video/webm'];
+
+    /** Tamanho máximo aceite (bytes). 12 MB = limite do upload-video.php. */
+    public const MAX_BYTES = 12 * 1024 * 1024;
 
     /**
      * @return array{ok: bool, error: ?string, mime: string, extension: string, size: int, width: ?int, height: ?int}
@@ -75,6 +85,19 @@ final class UploadValidator
 
         $extension = self::ALLOWED[$mime];
 
+        // Vídeo: não há dimensões de imagem para ler; aceite pelo MIME.
+        if (in_array($mime, self::VIDEO_MIMES, true)) {
+            return [
+                'ok' => true,
+                'error' => null,
+                'mime' => $mime,
+                'extension' => $extension,
+                'size' => $size,
+                'width' => null,
+                'height' => null,
+            ];
+        }
+
         // SVG é texto com capacidade de script: validado à parte.
         if ($mime === 'image/svg+xml' && !$this->svgIsSafe($tmpPath)) {
             return $fail('SVG contém conteúdo executável e foi rejeitado.');
@@ -96,6 +119,11 @@ final class UploadValidator
             'width' => $width,
             'height' => $height,
         ];
+    }
+
+    public static function isVideoMime(string $mime): bool
+    {
+        return in_array(strtolower($mime), self::VIDEO_MIMES, true);
     }
 
     /**

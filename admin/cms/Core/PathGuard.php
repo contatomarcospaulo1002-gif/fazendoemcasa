@@ -14,6 +14,11 @@ require_once dirname(__DIR__) . '/_deny-direct.php';
  *  3. O alvo precisa começar com a raiz autorizada + separador.
  *  4. Segmentos '..', byte nulo, caminho absoluto e UNC são rejeitados.
  *  5. Symlink que escape da raiz é rejeitado (realpath resolve).
+ *
+ * A raiz do site é um projeto válido: rel_path vazio ('') significa
+ * "a própria raiz" (página inicial / Treino). É o único caminho vazio
+ * permitido, e só em resolveDirectory() — ficheiros continuam a exigir
+ * um caminho relativo não vazio.
  */
 final class PathGuard
 {
@@ -36,10 +41,14 @@ final class PathGuard
     /**
      * Valida um caminho relativo (vindo do banco) e devolve o caminho
      * absoluto real. Garante que não escapa da raiz.
+     * Um caminho vazio (ou '.') significa a própria raiz.
      */
     public function resolveDirectory(string $relative): string
     {
-        $clean = $this->sanitizeRelative($relative);
+        $clean = $this->sanitizeRelative($relative, true);
+        if ($clean === '') {
+            return $this->root;
+        }
         $abs = $this->root . DIRECTORY_SEPARATOR . $clean;
         $real = realpath($abs);
 
@@ -101,8 +110,9 @@ final class PathGuard
     /**
      * Normaliza e valida um caminho relativo em forma de string.
      * Rejeita: absolutos, UNC, byte nulo, '..' e segmentos vazios suspeitos.
+     * Com $allowEmpty, '' ou '.' devolve '' (a própria raiz).
      */
-    public function sanitizeRelative(string $relative): string
+    public function sanitizeRelative(string $relative, bool $allowEmpty = false): string
     {
         // Byte nulo é sempre ataque.
         if (str_contains($relative, "\0")) {
@@ -110,7 +120,10 @@ final class PathGuard
         }
 
         $relative = trim($relative);
-        if ($relative === '') {
+        if ($relative === '' || $relative === '.') {
+            if ($allowEmpty) {
+                return '';
+            }
             throw new PathException('Caminho vazio.');
         }
 
@@ -150,6 +163,9 @@ final class PathGuard
         }
 
         if ($out === []) {
+            if ($allowEmpty) {
+                return '';
+            }
             throw new PathException('Caminho sem segmentos válidos.');
         }
 

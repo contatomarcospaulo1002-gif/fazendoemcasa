@@ -101,7 +101,7 @@ require_once dirname(__DIR__) . '/_deny-direct.php';
         <h2>Projetos encontrados</h2>
         <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" id="btn-close-discover">Fechar</button>
       </div>
-      <p class="cms-hint">Pastas com um arquivo de entrada (<code>index.html</code> ou <code>index.php</code>) na raiz autorizada. Nada é cadastrado automaticamente.</p>
+      <p class="cms-hint">Pastas com um arquivo de entrada (<code>index.html</code> ou <code>index.php</code>) na raiz autorizada, mais a própria página inicial. Nada é cadastrado automaticamente.</p>
       <div id="discover-list"></div>
     </section>
 
@@ -121,8 +121,8 @@ require_once dirname(__DIR__) . '/_deny-direct.php';
       </label>
       <label class="cms-field">
         <span>Pasta (relativa à raiz)</span>
-        <input type="text" id="fp-path" required maxlength="255" placeholder="loja-infantil" pattern="[A-Za-z0-9._\-/]+">
-        <small>Sem barras no início. Exemplo: <code>loja-infantil</code> ou <code>lp/curso</code></small>
+        <input type="text" id="fp-path" maxlength="255" placeholder="loja-infantil" pattern="[A-Za-z0-9._\-/]*">
+        <small>Sem barras no início. Exemplo: <code>loja-infantil</code> ou <code>lp/curso</code>. Deixa vazio para a página inicial na raiz (Treino).</small>
       </label>
       <label class="cms-field">
         <span>URL pública</span>
@@ -141,6 +141,6 @@ require_once dirname(__DIR__) . '/_deny-direct.php';
   </div>
 </div>
 
-<script src="/admin/assets/cms.js?v=20261116d"></script>
+<script src="/admin/assets/cms.js?v=20261118c"></script>
 </body>
 </html>

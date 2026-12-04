@@ -15,6 +15,9 @@ use FazendoEmCasa\Cms\Core\PathGuard;
  * O caminho real de um projeto vem SEMPRE do banco (rel_path), nunca do
  * request. Um project_id forjado só pode resultar em 404 ou no próprio
  * projeto do usuário — jamais em outro diretório.
+ *
+ * rel_path vazio ('') é a página inicial na raiz do site (Treino /
+ * "28 Dias em Casa"). É o único projeto de raiz permitido.
  */
 final class ProjectRepository implements ProjectLookup
 {
@@ -58,7 +61,7 @@ final class ProjectRepository implements ProjectLookup
 
     /**
      * Cria um projeto. O rel_path é validado contra a raiz autorizada
-     * antes de qualquer gravação.
+     * antes de qualquer gravação. rel_path vazio ('.' ou '') é a raiz.
      *
      * @param array{slug:string,name:string,rel_path:string,description?:string,base_url?:string,discovery?:string} $data
      * @return array<string, mixed>
@@ -69,6 +72,11 @@ final class ProjectRepository implements ProjectLookup
         $name = trim((string) ($data['name'] ?? ''));
         $relPath = (string) ($data['rel_path'] ?? '');
 
+        // Projeto de raiz: o formulário manda slug vazio (vem de
+        // rel_path). Deriva o slug do nome nesse caso.
+        if ($slug === '' && trim($relPath) === '') {
+            $slug = $this->normalizeSlug($name);
+        }
         if ($slug === '') {
             throw new ProjectException('Slug inválido.');
         }
@@ -77,8 +85,8 @@ final class ProjectRepository implements ProjectLookup
         }
 
         // Valida que o diretório existe e está dentro da raiz autorizada.
-        $this->guard->resolveDirectory($relPath);
-        $cleanRel = $this->guard->sanitizeRelative($relPath);
+        // rel_path vazio é a raiz do site (página inicial).
+        $cleanRel = $this->cleanRelPath($relPath);
 
         if ($this->findBySlug($slug) !== null) {
             throw new ProjectException('Já existe um projeto com este slug.');
@@ -138,7 +146,7 @@ final class ProjectRepository implements ProjectLookup
         }
         if (isset($data['base_url'])) {
             $fields[] = 'base_url = :url';
-            $params['url'] = (string) $data['base_url'];
+            $params['url'] = (string) ($data['base_url']);
         }
         if (isset($data['status'])) {
             $status = (string) $data['status'];
@@ -149,8 +157,7 @@ final class ProjectRepository implements ProjectLookup
             $params['status'] = $status;
         }
         if (isset($data['rel_path'])) {
-            $this->guard->resolveDirectory((string) $data['rel_path']);
-            $clean = $this->guard->sanitizeRelative((string) $data['rel_path']);
+            $clean = $this->cleanRelPath((string) $data['rel_path']);
             $other = $this->findByPath($clean);
             if ($other !== null && (int) $other['id'] !== $id) {
                 throw new ProjectException('Outro projeto já usa este diretório.');
@@ -202,6 +209,22 @@ final class ProjectRepository implements ProjectLookup
         } catch (PathException $e) {
             throw new ProjectException('Diretório do projeto inválido: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Normaliza rel_path: '' ou '.' é a raiz do site; o resto passa
+     * pelo guard (que rejeita traversal e absolutos).
+     */
+    private function cleanRelPath(string $relPath): string
+    {
+        $trimmed = trim(str_replace('\\', '/', $relPath));
+        if ($trimmed === '' || $trimmed === '.') {
+            // A raiz tem de existir (é o próprio projectsRoot).
+            $this->guard->resolveDirectory('');
+            return '';
+        }
+        $this->guard->resolveDirectory($trimmed);
+        return $this->guard->sanitizeRelative($trimmed);
     }
 
     private function normalizeSlug(string $slug): string

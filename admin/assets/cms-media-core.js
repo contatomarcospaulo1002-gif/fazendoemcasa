@@ -19,18 +19,31 @@
       .replace(/"/g, '&quot;');
   }
 
+  /* Lê JSON sem rebentar com "Unexpected end of JSON input" quando o
+     servidor devolve corpo vazio (ex.: erro 500 sem JSON). */
+  function safeJson(res) {
+    return res.text().then(function (text) {
+      if (!text) {
+        throw new Error('O servidor não respondeu (HTTP ' + res.status + '). Corre as migrações: php admin/cms/bin/migrate.php');
+      }
+      var data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Resposta inválida do servidor (HTTP ' + res.status + ').');
+      }
+      if (!res.ok || !data.ok) {
+        var err = new Error(data.error || 'Falha na requisição.');
+        err.payload = data;
+        throw err;
+      }
+      return data;
+    });
+  }
+
   function api(url, options) {
     return fetch(url, Object.assign({ credentials: 'same-origin' }, options || {}))
-      .then(function (res) {
-        return res.json().then(function (data) {
-          if (!res.ok || !data.ok) {
-            var err = new Error(data.error || 'Falha na requisição.');
-            err.payload = data;
-            throw err;
-          }
-          return data;
-        });
-      });
+      .then(safeJson);
   }
 
   function baseUrl() {
@@ -54,6 +67,10 @@
     });
   }
 
+  function isVideo(m) {
+    return String(m && m.mime || '').indexOf('video/') === 0;
+  }
+
   function upload(files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) { return Promise.resolve({ uploaded: 0 }); }
@@ -68,22 +85,17 @@
       var file = list.shift();
       var form = new FormData();
       form.append('file', file);
+      form.append('category', file.type.indexOf('video/') === 0 ? 'video' : 'geral');
 
       return fetch(baseUrl() + '&action=upload', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'X-CSRF-Token': state.csrfToken },
         body: form
-      }).then(function (res) {
-        return res.json().then(function (data) {
-          if (!res.ok || !data.ok) {
-            errors.push(file.name + ': ' + (data.error || 'falhou'));
-          } else {
-            done++;
-            if (data.csrfToken) { state.csrfToken = data.csrfToken; }
-          }
-          return next();
-        });
+      }).then(safeJson).then(function (data) {
+        done++;
+        if (data.csrfToken) { state.csrfToken = data.csrfToken; }
+        return next();
       }).catch(function (err) {
         errors.push(file.name + ': ' + err.message);
         return next();
@@ -109,6 +121,7 @@
     postAction: postAction,
     load: load,
     upload: upload,
-    formatSize: formatSize
+    formatSize: formatSize,
+    isVideo: isVideo
   };
 })(window);

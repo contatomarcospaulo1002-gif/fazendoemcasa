@@ -47,6 +47,7 @@ foreach (['loja-a', 'loja-b', 'loja-c'] as $d) {
     mkdir($base . '/' . $d, 0777, true);
     file_put_contents($base . '/' . $d . '/index.html', "<h1>$d</h1>");
 }
+file_put_contents($base . '/index.html', '<h1>Raiz</h1>');
 
 $guard = new PathGuard($base);
 $repo = new ProjectRepository($guard);
@@ -135,6 +136,19 @@ $t->group('Repository — slug normalizado');
 
 $n = $repo->create(['slug' => 'Loja   C!!!', 'name' => 'Loja C', 'rel_path' => 'loja-c']);
 $t->same('slug normalizado', 'loja-c', $n['slug']);
+
+$t->group('Repository — projeto de raiz (página inicial / Treino)');
+
+$root = $repo->create(['slug' => '', 'name' => 'Página inicial', 'rel_path' => '']);
+$t->ok('criou projeto de raiz', (int) $root['id'] > 0);
+$t->same('slug derivado do nome', 'pagina-inicial', $root['slug']);
+$t->same('rel_path vazio', '', (string) $root['rel_path']);
+$t->same('dir da raiz é a raiz', realpath($base), $repo->resolveProjectDir((int) $root['id']));
+$t->throws(
+    'segundo projeto de raiz é rejeitado (diretório duplicado)',
+    fn () => $repo->create(['slug' => 'outra-raiz', 'name' => 'Outra', 'rel_path' => '.']),
+    ProjectException::class
+);
 
 // Limpeza.
 Db::exec('DELETE FROM cms_projects');
