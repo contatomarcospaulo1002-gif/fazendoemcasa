@@ -177,7 +177,7 @@
         border-radius: var(--radius); overflow: hidden;
         box-shadow: 0 6px 18px rgba(18, 58, 109, 0.07);
       }
-      .build-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .build-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
       .build-card .body { padding: 14px 14px 16px; }
       .build-card h3 {
         font-family: "Baloo 2", sans-serif; font-size: 1.05rem; font-weight: 700;
@@ -325,6 +325,50 @@
         .sticky-cta { display: none; }
         footer { padding-bottom: 48px; }
       }
+
+      /* ---------- v2: mobile — título, subtítulo e botão com preço na 1ª tela; foto e vídeo depois ---------- */
+      .hero .wrap { display: flex; flex-direction: column; align-items: center; }
+      .hero .kicker { order: 1; }
+      .hero h1 { order: 2; }
+      .hero .sub { order: 3; }
+      .hero .cta-zone { order: 4; width: 100%; }
+      .hero .hero-photo { order: 5; width: 100%; margin-top: 26px !important; }
+      .hero .hero-video { order: 6; }
+      @media (max-width: 719px) {
+        .hero { padding-top: 20px; }
+        .hero .kicker { margin-bottom: 12px; }
+        .hero h1 { margin-bottom: 10px; }
+        .hero .sub { font-size: 0.95rem; margin-bottom: 4px; }
+        .hero .cta-zone { margin-top: 14px; }
+        .hero .hero-photo { width: 50%; }
+        .hero .hero-video { max-width: 260px; }
+      }
+
+      /* ---------- v2: desktop — container mais largo, cards em 2 colunas ---------- */
+      @media (min-width: 720px) {
+        .grid-build { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .build-card .body { padding: 18px 20px 20px; }
+        .build-card h3 { font-size: 1.2rem; }
+        .build-card p { font-size: 0.98rem; }
+      }
+      @media (min-width: 1024px) {
+        .wrap { max-width: 1180px; padding: 0 28px; }
+        .hero h1 { max-width: 26ch; }
+        .hero .sub { max-width: 64ch; font-size: 1.1rem; }
+        .hero .hero-photo { max-width: 440px; }
+        .faq { max-width: 860px; }
+        .offer { max-width: 680px; }
+      }
+
+      /* ---------- v2: depoimentos (seção escondida; ver comentário no HTML) ---------- */
+      .depoimentos-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 720px) { .depoimentos-grid { grid-template-columns: repeat(3, 1fr); } }
+      .depoimento {
+        background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 20px; box-shadow: 0 6px 18px rgba(18, 58, 109, 0.07);
+      }
+      .depoimento blockquote { margin: 0 0 10px; font-weight: 600; color: var(--ink-soft); }
+      .depoimento .autor { font-weight: 800; color: var(--navy); font-size: 0.9rem; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; }
@@ -461,6 +505,24 @@
       </div>
     </section>
 
+    <!-- 4b. O que os pais dizem — ESCONDIDA (sem conteúdo).
+         NÃO PUBLICAR até o Marcos enviar depoimentos REAIS (texto, nome e foto autorizados). Nunca inventar.
+         Para ativar: remova as marcas de comentário (abre e fecha) abaixo e preencha cada <article> com um depoimento real.
+    <section id="depoimentos">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>O que os pais dizem</h2>
+        </div>
+        <div class="depoimentos-grid">
+          <article class="depoimento">
+            <blockquote>[TEXTO REAL DO DEPOIMENTO]</blockquote>
+            <div class="autor">[NOME REAL AUTORIZADO]</div>
+          </article>
+        </div>
+      </div>
+    </section>
+    -->
+
     <!-- 5. Bônus -->
     <section id="bonus">
       <div class="wrap">
@@ -508,25 +570,25 @@
           <h2>Perguntas frequentes</h2>
         </div>
         <div class="faq">
-          <details>
+          <details open>
             <summary>Precisa de impressora?
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="answer"><p>Não. Todos os projetos são feitos à mão, com materiais simples, e os vídeos mostram cada etapa. Nem a lista de materiais precisa ser impressa: é só abrir o PDF no celular.</p></div>
           </details>
-          <details>
+          <details open>
             <summary>Para qual idade é a Oficina?
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="answer"><p>A Oficina foi feita para crianças de 5 a 11 anos. As menores constroem junto com um adulto; as maiores conseguem acompanhar os vídeos sozinhas, no seu ritmo.</p></div>
           </details>
-          <details>
+          <details open>
             <summary>Como recebo o acesso?
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="answer"><p>Assim que o pagamento é confirmado (no Pix, é questão de minutos), você recebe o acesso por e-mail e já pode assistir aos vídeos no celular, tablet, computador ou TV.</p></div>
           </details>
-          <details>
+          <details open>
             <summary>Tem garantia?
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
