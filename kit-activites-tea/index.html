@@ -117,6 +117,30 @@ footer a{color:var(--yellow)}
 #cookie-accept{margin-right:6px;background:var(--green);color:#fff;border:0}
 #cookie-refuse{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 @media(max-width:760px){#cookie-banner{left:10px;right:10px;max-width:none;bottom:10px}.sticky.show~#cookie-banner{bottom:76px}}
+
+/* Atelier Petits Ingénieurs (option au paiement) */
+.atelier{margin:44px auto 0;background:#fff;border:3px solid var(--navy);border-radius:24px;padding:26px 18px 22px;box-shadow:7px 7px 0 var(--navy)}
+.atelier .flag{display:table;margin:0 auto 10px;background:var(--orange);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.05em;padding:5px 12px;border-radius:999px;border:2px solid var(--navy)}
+.atelier .sec-head{margin-bottom:18px}
+.atelier .ages{display:table;margin:10px auto 0;font-weight:800;color:var(--navy);background:#fff7d6;border:2px dashed var(--orange);border-radius:999px;padding:4px 14px;font-size:.88rem}
+.build{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:560px){.build{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.build{grid-template-columns:repeat(4,1fr)}}
+.build article{background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 0 rgba(18,58,109,.08)}
+.build img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.build .body{padding:12px 14px 14px}
+.build h3{font-family:"Baloo 2",sans-serif;font-size:1.08rem;margin:0 0 3px;color:var(--navy);line-height:1.2}
+.build p{margin:0;font-size:.9rem;color:var(--ink-soft);font-weight:600}
+.perks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:700px){.perks{grid-template-columns:1fr 1fr}}
+.perks li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:.95rem;background:#f4f9ff;border-radius:12px;padding:10px 12px}
+.perks svg{flex:none;margin-top:3px}
+.bonus-pdf{margin:18px 0 0;background:#fff7d6;border:2px solid var(--yellow);border-radius:var(--radius);padding:14px 16px}
+.bonus-pdf .tag{display:inline-block;background:var(--navy);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.05em;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.bonus-pdf h3{font-family:"Baloo 2",sans-serif;font-size:1.15rem;margin:0 0 4px;color:var(--navy)}
+.bonus-pdf p{margin:0;font-weight:600;font-size:.95rem;color:var(--ink-soft)}
+.atelier .opt{text-align:center;font-weight:800;color:var(--navy);margin:20px 0 0;font-size:1rem}
+.atelier .note{text-align:center;font-size:.8rem;color:var(--ink-soft);font-weight:600;margin:6px 0 0}
 </style>
 <script src="checkout-config.js?v=20261115c"></script>
 </head>
@@ -205,6 +229,36 @@ footer a{color:var(--yellow)}
       </ul>
       <a class="btn" data-checkout href="#checkout-pending-funil-b3">Oui, je veux les 100 fiches</a>
       <p class="secure">Paiement sécurisé • Reçu tout de suite après le paiement</p>
+    </div>
+
+    <!-- ATELIER PETITS INGÉNIEURS : contenu de la page brésilienne « Oficina de Férias », proposé en option au paiement (order bump Hotmart). Sans prix ni bouton d'achat ici. -->
+    <div class="atelier" id="atelier">
+      <span class="flag">EN BONUS AU MOMENT DU PAIEMENT</span>
+      <div class="sec-head">
+        <h2>Atelier Petits Ingénieurs</h2>
+        <p>Des vidéos pas à pas pour que les enfants de 5 à 11 ans construisent des jouets qui fonctionnent vraiment, avec des matériaux simples que vous avez déjà à la maison, sans imprimante.</p>
+        <span class="ages">Pour les enfants de 5 à 11 ans • à regarder sur téléphone, tablette ou TV</span>
+      </div>
+      <div class="build">
+        <article><img src="assets/atelier-carrinhos.webp" width="800" height="800" loading="lazy" alt="Petite voiture artisanale en carton avec des roues en bouchons colorés, tenue par des mains d'enfant"><div class="body"><h3>Petites voitures artisanales</h3><p>Le carton et les bouchons deviennent de vraies petites voitures qui roulent, avec un essieu et des roues qui tournent.</p></div></article>
+        <article><img src="assets/atelier-helicopteros.webp" width="800" height="511" loading="lazy" alt="Hélicoptère artisanal fait d'un gobelet en papier et de bâtonnets, avec une hélice qui tourne"><div class="body"><h3>Hélicoptères qui tournent</h3><p>Des hélices qui tournent vraiment, montées avec un gobelet en papier, des bâtonnets et un élastique.</p></div></article>
+        <article><img src="assets/atelier-jogos.webp" width="675" height="800" loading="lazy" alt="Jeu de plateau artisanal dessiné sur du carton, avec des pions colorés et un parcours numéroté"><div class="body"><h3>Jeux et défis manuels</h3><p>Plateaux de jeu, parcours et défis de visée et d'équilibre, à jouer avec toute la famille.</p></div></article>
+        <article><img src="assets/atelier-catapulta.webp" width="736" height="736" loading="lazy" alt="Catapulte artisanale faite de bâtonnets de glace fixés avec des élastiques et un bouchon comme lanceur"><div class="body"><h3>Carton, bâtonnets et élastiques</h3><p>Catapultes et inventions avec les trois matériaux magiques que l'on trouve dans toutes les maisons.</p></div></article>
+      </div>
+      <ul class="perks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#159947" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pas besoin d'imprimante : tous les projets se font à la main</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#159947" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Des matériaux que vous avez déjà à la maison : carton, bâtonnets, élastiques, bouchons et ciseaux</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#159947" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Des vidéos courtes de 15 à 30 min, à regarder sur téléphone ou sur la TV pendant que l'on construit ensemble</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#159947" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Accès immédiat après la confirmation du paiement</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#159947" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Loin des écrans : des heures de vacances les mains dans la pâte, à créer</li>
+      </ul>
+      <div class="bonus-pdf">
+        <span class="tag">BONUS INCLUS</span>
+        <h3>Liste des matériaux par projet (PDF)</h3>
+        <p>Avant chaque projet, vous ouvrez la liste, vous rassemblez tout en <strong>2 minutes</strong> et vous commencez à construire, sans pause pour chercher du matériel. Et il n'y a <strong>rien à imprimer</strong> : il suffit de l'ouvrir sur votre téléphone.</p>
+      </div>
+      <p class="opt">Proposé en option au moment du paiement</p>
+      <p class="note">Vidéos en portugais, faciles à suivre grâce aux images</p>
     </div>
 
     <!-- 6. GARANTIES (uniquement ce qui existe : accès immédiat + droit de rétractation UE de 14 jours) -->
