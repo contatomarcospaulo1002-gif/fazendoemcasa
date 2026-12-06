@@ -52,9 +52,10 @@ h1,h2,h3,p{overflow-wrap:break-word}
 .perfiche b{color:var(--orange);font-family:"Baloo 2",sans-serif;font-size:1.15em}
 .hero-img{max-width:620px;margin:22px auto 0}
 .hero-img img{width:100%;height:auto;border-radius:22px;border:4px solid #fff;box-shadow:0 18px 40px rgba(18,58,109,.22);aspect-ratio:16/9;object-fit:cover}
-.hero-video{width:100%;margin:18px auto 0;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(18,58,109,.22);background:#102a4a;line-height:0}
-.hero-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
-@media(min-width:760px){.hero-video{max-width:360px}}
+.kit-video{padding:28px 0 10px;text-align:center}
+.kit-video .sec-head{margin-bottom:18px}
+.kit-video-frame{margin:0 auto;width:min(360px,100%,calc(70vh * 9 / 16));border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(18,58,109,.22);background:#102a4a;line-height:0}
+.kit-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
 
 /* Sections */
 section{padding:44px 0 6px}
@@ -163,12 +164,7 @@ footer a{color:var(--yellow)}
       <a class="btn" data-checkout href="#checkout-pending-funil-b3">Télécharger le kit — 17 €</a>
       <p class="cta-note">Paiement unique, sans abonnement. Accès immédiat.</p>
     </div>
-    <div class="hero-img"><img src="assets/ilu-2.webp" width="1200" height="675" alt="Un enfant souriant à une table, avec le Kit d'activités TSA et des fiches à imprimer : formes, labyrinthe et tracés" fetchpriority="high"></div>
-    <div class="hero-video">
-      <video controls playsinline preload="metadata" poster="assets/anuncio-kit-tea-fr-v2-web-poster.jpg" width="720" height="1280" aria-label="Annonce du Kit d'activités TSA, avec l'Atelier Petits Ingénieurs en bonus au paiement">
-        <source src="assets/anuncio-kit-tea-fr-v2-web.mp4" type="video/mp4">
-      </video>
-    </div>
+    <div class="hero-img"><img src="assets/ilu-2-tsa.webp" width="1200" height="675" alt="Un enfant souriant à une table, avec le Kit d'activités TSA et des fiches à imprimer : formes, labyrinthe et tracés" fetchpriority="high"></div>
   </div>
 </div>
 
@@ -192,6 +188,20 @@ footer a{color:var(--yellow)}
       <figure><img src="assets/p09.webp" width="900" height="1273" loading="lazy" alt="Page du kit : Trouve l'intrus — les couleurs"><figcaption>Trouve l'intrus — les couleurs</figcaption></figure>
       <figure><img src="assets/p72.webp" width="900" height="1273" loading="lazy" alt="Page du kit : Collage en mosaïque"><figcaption>Collage en mosaïque</figcaption></figure>
       <figure><img src="assets/p96.webp" width="900" height="1273" loading="lazy" alt="Page du kit : Le labyrinthe à impasses"><figcaption>Le labyrinthe à impasses</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2b. VIDEO -->
+<section class="kit-video" id="kit-video">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Le kit en vidéo</h2>
+    </div>
+    <div class="kit-video-frame">
+      <video controls playsinline preload="metadata" poster="assets/anuncio-kit-tea-fr-v2-web-poster.jpg" width="720" height="1280" aria-label="Annonce du Kit d'activités TSA, avec l'Atelier Petits Ingénieurs en bonus au paiement">
+        <source src="assets/anuncio-kit-tea-fr-v2-web.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
@@ -329,13 +339,26 @@ footer a{color:var(--yellow)}
 </div>
 
 <script>
-// Barre fixe : visible après le hero, pour ne pas couvrir le lecteur (mobile uniquement, via CSS)
+// Barre fixe : visible après le premier CTA du hero (~420 px). Jamais sur les contrôles de la vidéo.
 (function(){
   var bar=document.getElementById('stickyBar');
-  var hero=document.querySelector('.hero');
+  var cta=document.querySelector('.hero .cta-zone')||document.querySelector('.hero .btn');
+  var video=document.querySelector('#kit-video video');
   function on(){
-    var limit=hero ? (hero.offsetTop+hero.offsetHeight-40) : 420;
-    bar.classList.toggle('show', window.scrollY>limit);
+    if(!bar) return;
+    var limit=420;
+    if(cta){
+      var r=cta.getBoundingClientRect();
+      limit=r.bottom+window.scrollY;
+    }
+    var show=window.scrollY>limit;
+    if(show && video){
+      var vr=video.getBoundingClientRect();
+      var barH=bar.offsetHeight||72;
+      var barTop=window.innerHeight-barH;
+      if(vr.top<window.innerHeight && vr.bottom>barTop-8) show=false;
+    }
+    bar.classList.toggle('show', show);
   }
   window.addEventListener('scroll',on,{passive:true});
   window.addEventListener('resize',on);
@@ -345,8 +368,8 @@ footer a{color:var(--yellow)}
 
 <script src="checkout-link.js?v=20261115c"></script>
 <script src="utm.js?v=20261115c"></script>
-<script>window.PRODUCT_PAGE = { slug: "kit-activites-tea" };</script>
+<script>window.PRODUCT_PAGE = { slug: "kit-activites-tea" }; window.__PRODUCT_PIXEL_ID = "1838089600733493";</script>
 <script src="/product-runtime.js?v=20261118b"></script>
-<script src="cookies.js?v=20261115d"></script>
+<script src="cookies.js?v=20261206a"></script>
 </body>
 </html>

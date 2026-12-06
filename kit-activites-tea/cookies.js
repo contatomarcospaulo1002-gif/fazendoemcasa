@@ -1,6 +1,9 @@
 (function () {
   var KEY = "cookie_consent_fr49";
-  var PIXEL_ID = window.__PRODUCT_PIXEL_ID || "4466538613660208";
+  var CANONICAL_PIXEL = "1838089600733493";
+  var BLOCKED_PIXEL = "4466538613660208";
+  var PIXEL_ID = window.__PRODUCT_PIXEL_ID || CANONICAL_PIXEL;
+  if (PIXEL_ID === BLOCKED_PIXEL) PIXEL_ID = CANONICAL_PIXEL;
   var banner = document.getElementById("cookie-banner");
   var btnAccept = document.getElementById("cookie-accept");
   var btnRefuse = document.getElementById("cookie-refuse");
@@ -100,13 +103,13 @@
 
   function loadPixel() {
     trackingAllowed = true;
-    if (pixelLoaded) {
+    // The page head already loads fbevents, inits 1838089600733493 and sends PageView
+    // (before consent, on purpose). Never init another pixel and never send a second PageView.
+    if (typeof window.fbq === "function") {
+      pixelLoaded = true;
       try {
         guardFbq();
-        if (typeof fbq === "function") {
-          fbq("consent", "grant");
-          fbq("track", "PageView");
-        }
+        fbq("consent", "grant");
       } catch (e) {}
       return;
     }
