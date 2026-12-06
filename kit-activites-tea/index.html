@@ -52,6 +52,9 @@ h1,h2,h3,p{overflow-wrap:break-word}
 .perfiche b{color:var(--orange);font-family:"Baloo 2",sans-serif;font-size:1.15em}
 .hero-img{max-width:620px;margin:22px auto 0}
 .hero-img img{width:100%;height:auto;border-radius:22px;border:4px solid #fff;box-shadow:0 18px 40px rgba(18,58,109,.22);aspect-ratio:16/9;object-fit:cover}
+.hero-video{width:100%;margin:18px auto 0;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(18,58,109,.22);background:#102a4a;line-height:0}
+.hero-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+@media(min-width:760px){.hero-video{max-width:360px}}
 
 /* Sections */
 section{padding:44px 0 6px}
@@ -160,7 +163,12 @@ footer a{color:var(--yellow)}
       <a class="btn" data-checkout href="#checkout-pending-funil-b3">Télécharger le kit — 17 €</a>
       <p class="cta-note">Paiement unique, sans abonnement. Accès immédiat.</p>
     </div>
-    <div class="hero-img"><img src="assets/ilu-2.webp" width="1200" height="675" alt="Un enfant souriant à une table, avec le Kit d'activités TEA et des fiches à imprimer : formes, labyrinthe et tracés" fetchpriority="high"></div>
+    <div class="hero-img"><img src="assets/ilu-2.webp" width="1200" height="675" alt="Un enfant souriant à une table, avec le Kit d'activités TSA et des fiches à imprimer : formes, labyrinthe et tracés" fetchpriority="high"></div>
+    <div class="hero-video">
+      <video controls playsinline preload="metadata" poster="assets/anuncio-kit-tea-fr-v2-web-poster.jpg" width="720" height="1280" aria-label="Annonce du Kit d'activités TSA, avec l'Atelier Petits Ingénieurs en bonus au paiement">
+        <source src="assets/anuncio-kit-tea-fr-v2-web.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </div>
 
@@ -321,11 +329,17 @@ footer a{color:var(--yellow)}
 </div>
 
 <script>
-// Barre fixe : visible après le hero (mobile uniquement, via CSS)
+// Barre fixe : visible après le hero, pour ne pas couvrir le lecteur (mobile uniquement, via CSS)
 (function(){
   var bar=document.getElementById('stickyBar');
-  function on(){ bar.classList.toggle('show', window.scrollY>420); }
-  window.addEventListener('scroll',on,{passive:true}); on();
+  var hero=document.querySelector('.hero');
+  function on(){
+    var limit=hero ? (hero.offsetTop+hero.offsetHeight-40) : 420;
+    bar.classList.toggle('show', window.scrollY>limit);
+  }
+  window.addEventListener('scroll',on,{passive:true});
+  window.addEventListener('resize',on);
+  on();
 })();
 </script>
 
