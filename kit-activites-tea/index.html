@@ -14,56 +14,57 @@ fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1838089600733493&ev=PageView&noscript=1" alt=""></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#FDF7EE; --cream-2:#FAF0E0; --peach:#FBE9D8;
-    --ink:#3A2E25; --ink-soft:#6B5B4C; --muted:#8A7A68;
-    --terra:#D96C4A; --terra-dark:#C25A3B; --sage:#7C9A6D; --sage-soft:#EAF0E4;
-    --mustard:#E3A63D; --white:#FFFFFF; --line:#EFE3D2;
-    --radius:22px; --shadow:0 18px 40px rgba(58,46,37,.10);
+    --navy:#173F70; --navy-dark:#0F2C52; --yellow:#FFC83D; --yellow-soft:#FFF3C4;
+    --green:#159B4D; --green-dark:#0E7A3D; --green-soft:#E7F4EB;
+    --cream:#FFFCF5; --white:#FFFFFF;
+    --ink:#21364E; --ink-soft:#43586E; --muted:#6E7F92; --line:#E6EAF0;
+    --radius:22px; --shadow:0 18px 40px rgba(23,63,112,.10);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{font-family:'Nunito',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.18;font-weight:700}
+  h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.18;font-weight:800;color:var(--navy)}
   img{max-width:100%;display:block}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
   section{padding:72px 0}
-  .eyebrow{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+  .eyebrow{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
   h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:16px}
   .lead{font-size:18px;color:var(--ink-soft);max-width:640px}
   .center{text-align:center}
   .center .lead{margin:0 auto}
+  .hl{background:linear-gradient(180deg,transparent 62%,rgba(255,200,61,.65) 62%)}
 
   /* ---------- header ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(253,247,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;max-width:1080px;margin:0 auto}
-  .brand{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px;text-decoration:none}
-  .brand span{color:var(--terra)}
-  .btn{display:inline-block;background:var(--terra);color:#fff;font-weight:900;font-size:16px;text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(217,108,74,.35);transition:transform .15s ease,background .15s ease;border:0;cursor:pointer}
-  .btn:hover{background:var(--terra-dark);transform:translateY(-2px)}
+  .brand{font-family:'Baloo 2','Nunito',sans-serif;font-weight:800;font-size:19px;text-decoration:none;color:var(--navy)}
+  .brand span{color:var(--green)}
+  .btn{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:16px;text-decoration:none;padding:16px 32px;border-radius:999px;box-shadow:0 10px 24px rgba(21,155,77,.35);transition:transform .15s ease,background .15s ease;border:0;cursor:pointer}
+  .btn:hover{background:var(--green-dark);transform:translateY(-2px)}
   .btn.small{padding:11px 22px;font-size:14px}
-  .btn.ghost{background:#fff;color:var(--terra);box-shadow:inset 0 0 0 2px var(--terra)}
+  .btn.ghost{background:#fff;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
   .trust{font-size:14px;color:var(--muted);margin-top:14px}
 
   /* ---------- hero ---------- */
   .hero{padding:64px 0 80px;background:
-    radial-gradient(700px 420px at 85% -5%, #FBE9D8 0%, transparent 60%),
-    radial-gradient(600px 380px at -10% 30%, #EAF0E4 0%, transparent 55%),var(--cream)}
+    radial-gradient(700px 420px at 85% -5%, #FFF3C4 0%, transparent 60%),
+    radial-gradient(600px 380px at -10% 30%, #DCE9F7 0%, transparent 55%),var(--cream)}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
   .hero h1{font-size:clamp(32px,4.6vw,50px);margin:12px 0 18px}
   .hero .sub{font-size:18px;color:var(--ink-soft);margin-bottom:14px}
-  .hero .cats{font-weight:800;font-size:16px;margin-bottom:20px}
+  .hero .cats{font-weight:800;font-size:16px;margin-bottom:20px;color:var(--ink)}
   .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
   .fact{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
-  .fact b{color:var(--terra)}
-  .hero-price{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:700;margin-bottom:20px}
+  .fact b{color:var(--navy)}
+  .hero-price{font-family:'Baloo 2','Nunito',sans-serif;font-size:30px;font-weight:800;margin-bottom:20px;color:var(--navy)}
   .hero-price span{font-size:16px;font-family:'Nunito',sans-serif;font-weight:700;color:var(--ink-soft)}
   .hero-visual{position:relative}
   .hero-visual img{border-radius:26px;box-shadow:var(--shadow);width:100%}
-  .hero-badge{position:absolute;top:-16px;right:14px;background:var(--mustard);color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;padding:10px 18px;border-radius:999px;box-shadow:0 10px 22px rgba(227,166,61,.45);transform:rotate(3deg)}
+  .hero-badge{position:absolute;top:-14px;right:14px;background:var(--navy);color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;padding:10px 18px;border-radius:999px;box-shadow:0 10px 22px rgba(23,63,112,.35);transform:rotate(3deg)}
   .hero-cap{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
 
   /* ---------- problema ---------- */
@@ -76,19 +77,19 @@ fbq('track','PageView');
 
   /* ---------- categorias ---------- */
   .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0 30px}
-  .cat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(58,46,37,.06);transition:transform .15s ease}
+  .cat-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--yellow);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(23,63,112,.06);transition:transform .15s ease}
   .cat-card:hover{transform:translateY(-4px)}
   .cat-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
   .cat-body{padding:20px 22px 24px}
-  .cat-num{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--sage);text-transform:uppercase}
+  .cat-num{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--green);text-transform:uppercase}
   .cat-body h3{font-size:22px;margin:6px 0 8px}
   .cat-body p{font-size:15px;color:var(--ink-soft)}
 
   /* ---------- recevoir ---------- */
-  .recevoir{background:var(--cream-2)}
+  .recevoir{background:#FFF9EC}
   .recv-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:stretch}
   .recv-main{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
-  .recv-main img{width:100%;height:100%;object-fit:cover}
+  .recv-main img{width:100%;height:100%;object-fit:contain;background:#fff}
   .recv-zoom{border-radius:26px;box-shadow:var(--shadow);background-image:url('assets/kit-ebook.webp');background-size:280% auto;background-position:72% 12%;min-height:340px;position:relative}
   .recv-zoom span{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800}
   .recv-cap{font-size:14px;color:var(--muted);margin-top:18px;text-align:center}
@@ -96,7 +97,7 @@ fbq('track','PageView');
   /* ---------- como funciona ---------- */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
   .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;text-align:center}
-  .step-num{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--terra);color:#fff;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+  .step-num{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--yellow);color:var(--navy);font-family:'Baloo 2','Nunito',sans-serif;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;border:3px solid var(--navy)}
   .step h3{font-size:19px;letter-spacing:.04em;margin-bottom:8px}
   .step p{font-size:15px;color:var(--ink-soft)}
 
@@ -105,45 +106,49 @@ fbq('track','PageView');
   .inclus-list{list-style:none;max-width:640px;margin:32px auto 0;text-align:left}
   .inclus-list li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line);font-size:18px;font-weight:700}
   .inclus-list li:last-child{border-bottom:0}
-  .check{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--sage-soft);color:var(--sage);display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:2px}
+  .check{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:2px}
   .inclus-note{text-align:center;font-size:18px;color:var(--ink-soft);margin-top:26px}
 
   /* ---------- bonus ---------- */
-  .bonus-card{background:linear-gradient(135deg,#F3EFE2,#EAF0E4);border:1px solid #E3DCC8;border-radius:26px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;box-shadow:var(--shadow)}
-  .bonus-tag{display:inline-block;background:var(--sage);color:#fff;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:16px}
+  .bonus-card{background:linear-gradient(135deg,#FFF9E6,#E7F4EB);border:1px solid #F0E6C8;border-radius:26px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;box-shadow:var(--shadow)}
+  .bonus-tag{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:16px}
   .bonus-card h2{font-size:clamp(26px,3.6vw,36px)}
   .bonus-card p{color:var(--ink-soft);font-size:17px;margin-top:10px}
-  .bonus-card img{border-radius:18px;box-shadow:0 12px 30px rgba(58,46,37,.14);width:100%}
+  .bonus-card img{border-radius:18px;box-shadow:0 12px 30px rgba(23,63,112,.14);width:100%}
 
   /* ---------- preço ---------- */
-  .price-card{max-width:620px;margin:0 auto;background:linear-gradient(160deg,#4A3428,#3A2E25);color:#fff;border-radius:28px;padding:48px 40px;text-align:center;box-shadow:0 24px 50px rgba(58,46,37,.28)}
-  .price-card .eyebrow{color:#F5C9A8}
+  .price-card{max-width:860px;margin:0 auto;background:linear-gradient(160deg,#173F70,#0F2C52);color:#fff;border-radius:28px;padding:44px 40px;box-shadow:0 24px 50px rgba(23,63,112,.28);display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+  .price-cover{border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.30);width:100%}
+  .price-card .eyebrow{color:var(--yellow)}
   .price-card h2{color:#fff}
   .price-list{list-style:none;margin:22px auto 8px;max-width:380px;text-align:left}
   .price-list li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-weight:700;font-size:17px;display:flex;gap:12px;align-items:center}
   .price-list li:last-child{border-bottom:0}
-  .price-list .check{background:rgba(255,255,255,.14);color:#F5C9A8}
-  .big-price{font-family:'Fraunces',Georgia,serif;font-size:64px;font-weight:700;line-height:1;margin:22px 0 4px}
+  .price-list .check{background:rgba(255,200,61,.18);color:var(--yellow)}
+  .big-price{font-family:'Baloo 2','Nunito',sans-serif;font-size:64px;font-weight:800;line-height:1;margin:22px 0 4px}
   .big-price small{font-size:22px;font-family:'Nunito',sans-serif;font-weight:800}
-  .price-card .trust{color:rgba(255,255,255,.65);margin-top:16px}
+  .price-card .trust{color:rgba(255,255,255,.70);margin-top:16px}
   .price-card .btn{margin-top:10px}
 
   /* ---------- garantia ---------- */
-  .garantie{background:var(--sage-soft)}
+  .garantie{background:var(--green-soft)}
   .garantie .box{max-width:680px;margin:0 auto;text-align:center}
   .garantie p{color:var(--ink-soft);font-size:17px;margin-top:8px}
+  .seal{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;line-height:1.1;margin-bottom:18px;box-shadow:0 10px 22px rgba(255,200,61,.45);transform:rotate(-4deg)}
+  .seal b{font-size:26px;font-family:'Baloo 2','Nunito',sans-serif}
+  .seal span{font-size:11px;letter-spacing:.12em}
 
   /* ---------- faq ---------- */
   .faq{max-width:760px;margin:36px auto 0;text-align:left}
   details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
   summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:26px;font-weight:400;color:var(--terra);flex:0 0 auto}
+  summary::after{content:"+";font-size:26px;font-weight:400;color:var(--green);flex:0 0 auto}
   details[open ] summary::after{content:"–"}
   details p{margin-top:12px;color:var(--ink-soft);font-size:16px}
 
   /* ---------- fechamento ---------- */
-  .closing{background:linear-gradient(180deg,var(--cream),var(--peach));text-align:center}
+  .closing{background:linear-gradient(180deg,var(--cream),var(--yellow-soft));text-align:center}
   .closing .btn{margin-top:8px}
 
   footer{padding:34px 0 44px;text-align:center;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
@@ -159,7 +164,8 @@ fbq('track','PageView');
     .topbar .btn.small{display:none}
     .recv-zoom{min-height:260px}
     .bonus-card{padding:28px}
-    .price-card{padding:36px 24px}
+    .price-card{grid-template-columns:1fr;padding:36px 24px;text-align:center}
+    .price-cover{max-width:300px;margin:0 auto}
     .big-price{font-size:52px}
   }
   @media (max-width:520px){
@@ -182,7 +188,7 @@ fbq('track','PageView');
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Kit d'activités TSA</p>
-      <h1>Vous manquez parfois d'idées d'activités à proposer à votre enfant à la maison ?</h1>
+      <h1>Vous cherchez des activités à proposer à votre enfant <span class="hl">avec un TSA</span> à la maison ?</h1>
       <p class="sub">Découvrez <strong>100 fiches d'activités à imprimer</strong>, réunies dans un seul kit PDF pour vous aider à varier les activités du quotidien sans devoir tout préparer vous-même.</p>
       <p class="cats">Des jeux, du repérage visuel, du graphisme, des associations, des routines ludiques et des coloriages.</p>
       <div class="hero-facts">
@@ -191,13 +197,13 @@ fbq('track','PageView');
         <span class="fact">Un seul kit</span>
       </div>
       <p class="hero-price">17 € <span>— Paiement unique</span></p>
-      <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">JE DÉCOUVRE LE KIT</a>
+      <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">JE TÉLÉCHARGE MES 100 FICHES</a>
       <p class="trust">Accès numérique immédiat • Sans abonnement • Garantie de 7 jours</p>
     </div>
     <div class="hero-visual">
       <span class="hero-badge">100 fiches</span>
-      <img src="assets/kit-ebook.webp" alt="Pages réelles du Kit d'activités TSA : sommaire, fiche Les spirales et fiche Les mots et les syllabes">
-      <p class="hero-cap">Des pages réelles du kit — sommaire et fiches par niveau.</p>
+      <img src="assets/capa-kit-tsa.jpg" alt="Couverture du Kit d'activités TSA : 100 fiches PDF à imprimer, 17 €">
+      <p class="hero-cap">La couverture du Kit d'activités TSA — 100 fiches PDF à imprimer.</p>
     </div>
   </div>
 </section>
@@ -224,7 +230,7 @@ fbq('track','PageView');
 <section>
   <div class="wrap center">
     <p class="eyebrow">Les 6 catégories</p>
-    <h2>100 fiches pour découvrir différentes activités</h2>
+    <h2><span class="hl">100 fiches</span> pour découvrir différentes activités</h2>
     <p class="lead">Un seul kit pour retrouver plusieurs types de supports et varier les propositions à la maison.</p>
     <p class="lead" style="margin-top:10px;font-weight:800;color:var(--ink)">Découvrez les 6 catégories</p>
     <div class="cat-grid">
@@ -286,7 +292,8 @@ fbq('track','PageView');
   <div class="wrap center">
     <p class="eyebrow">À l'intérieur du kit</p>
     <h2>Regardez ce que vous allez recevoir</h2>
-    <p class="lead">Pas besoin d'imaginer le contenu : découvrez des exemples de fiches réellement présentes dans le kit.</p>
+    <p class="lead">100 fiches PDF à télécharger et à imprimer, organisées en différentes catégories.</p>
+    <p class="lead" style="margin-top:8px">Choisissez les supports qui vous intéressent et proposez les activités à votre rythme.</p>
     <div class="recv-grid">
       <div class="recv-main">
         <img src="assets/kit-ebook.webp" alt="Exemples de fiches réelles du kit : sommaire, Les spirales et Les mots et les syllabes">
@@ -295,7 +302,7 @@ fbq('track','PageView');
         <span>Détail d'une fiche réelle — Les spirales</span>
       </div>
     </div>
-    <p class="recv-cap">100 fiches PDF à télécharger et à imprimer, organisées en différentes catégories.<br>Choisissez les supports qui vous intéressent et proposez les activités à votre rythme.</p>
+    <p class="recv-cap">Pas besoin d'imaginer le contenu : découvrez des exemples de fiches réellement présentes dans le kit.</p>
   </div>
 </section>
 
@@ -364,18 +371,21 @@ fbq('track','PageView');
 <section style="padding-top:20px">
   <div class="wrap">
     <div class="price-card">
-      <p class="eyebrow">VOTRE KIT COMPLET POUR 17 €</p>
-      <h2>KIT D'ACTIVITÉS TSA</h2>
-      <ul class="price-list">
-        <li><span class="check">✓</span>100 fiches PDF à imprimer</li>
-        <li><span class="check">✓</span>6 catégories d'activités</li>
-        <li><span class="check">✓</span>Accès numérique immédiat</li>
-        <li><span class="check">✓</span>Paiement unique</li>
-        <li><span class="check">✓</span>Aucun abonnement</li>
-      </ul>
-      <p class="big-price">17 € <small>— UNE SEULE FOIS</small></p>
-      <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">OUI, JE VEUX MES 100 FICHES !</a>
-      <p class="trust">Paiement sécurisé • Garantie de 7 jours</p>
+      <img class="price-cover" src="assets/capa-kit-tsa.jpg" alt="Couverture du Kit d'activités TSA : 100 fiches PDF à imprimer, 17 €">
+      <div>
+        <p class="eyebrow">VOTRE KIT COMPLET POUR 17 €</p>
+        <h2>KIT D'ACTIVITÉS TSA</h2>
+        <ul class="price-list">
+          <li><span class="check">✓</span>100 fiches PDF à imprimer</li>
+          <li><span class="check">✓</span>6 catégories d'activités</li>
+          <li><span class="check">✓</span>Accès numérique immédiat</li>
+          <li><span class="check">✓</span>Paiement unique</li>
+          <li><span class="check">✓</span>Aucun abonnement</li>
+        </ul>
+        <p class="big-price">17 € <small>— UNE SEULE FOIS</small></p>
+        <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">OUI, JE VEUX MES 100 FICHES !</a>
+        <p class="trust">Paiement sécurisé • Garantie de 7 jours</p>
+      </div>
     </div>
   </div>
 </section>
@@ -383,6 +393,7 @@ fbq('track','PageView');
 <!-- ============ GARANTIA ============ -->
 <section class="garantie">
   <div class="wrap box">
+    <div class="seal"><b>7 jours</b><span>GARANTIE</span></div>
     <p class="eyebrow">Garantie de 7 jours</p>
     <h2>Achetez en toute tranquillité</h2>
     <p>Nous souhaitons que vous puissiez découvrir votre kit en toute sérénité.</p>
@@ -432,9 +443,9 @@ fbq('track','PageView');
 <section class="closing">
   <div class="wrap">
     <p class="eyebrow">Prêt à commencer ?</p>
-    <h2>ET SI VOUS AVIEZ PLUS D'ACTIVITÉS À PORTÉE DE MAIN ?</h2>
+    <h2>ET SI VOUS AVIEZ <span class="hl">PLUS D'ACTIVITÉS</span> À PORTÉE DE MAIN ?</h2>
     <p class="lead" style="margin:0 auto 22px">Découvrez les 100 fiches du Kit d'activités TSA et choisissez celles que vous souhaitez proposer à votre enfant.</p>
-    <p style="font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:700;margin-bottom:18px">17 € — Paiement unique</p>
+    <p style="font-family:'Baloo 2','Nunito',sans-serif;font-size:26px;font-weight:800;margin-bottom:18px;color:var(--navy)">17 € — Paiement unique</p>
     <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">JE DÉCOUVRE MON KIT MAINTENANT</a>
     <p class="trust">Accès numérique immédiat • Sans abonnement • Garantie de 7 jours</p>
   </div>
