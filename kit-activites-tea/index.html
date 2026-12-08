@@ -573,6 +573,23 @@ fbq('track','PageView');
   window.addEventListener('resize',setPad);
 })();
 </script>
+<script>
+/* Repasse UTM -> checkout Hotmart (para a origem da venda aparecer na Hotmart) */
+(function(){
+  var q=new URLSearchParams(window.location.search);
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  var kept={};
+  keys.forEach(function(k){var v=q.get(k);if(v)kept[k]=v;});
+  if(!Object.keys(kept).length)return;
+  document.querySelectorAll('a[href*="pay.hotmart.com/"]').forEach(function(a){
+    try{
+      var u=new URL(a.href);
+      Object.keys(kept).forEach(function(k){u.searchParams.set(k,kept[k]);});
+      a.href=u.toString();
+    }catch(e){}
+  });
+})();
+</script>
 
 </body>
 </html>
