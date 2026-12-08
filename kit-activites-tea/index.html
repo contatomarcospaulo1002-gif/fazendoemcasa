@@ -147,6 +147,29 @@ fbq('track','PageView');
   details[open ] summary::after{content:"–"}
   details p{margin-top:12px;color:var(--ink-soft);font-size:16px}
 
+  /* ---------- atelier DIY ---------- */
+  .atelier-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .atelier-video-frame{margin:36px auto 0;width:min(360px,100%,calc(70vh * 9 / 16));border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(23,63,112,.22);background:var(--navy);line-height:0}
+  .atelier-video-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+  .atelier-build{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:36px 0 0;text-align:left}
+  .atelier-build article{background:var(--cream);border:1px solid var(--line);border-top:5px solid var(--yellow);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(23,63,112,.06)}
+  .atelier-build img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .atelier-build .body{padding:20px 22px 24px}
+  .atelier-build h3{font-size:20px;margin-bottom:8px}
+  .atelier-build p{font-size:15px;color:var(--ink-soft)}
+  .atelier-offer{max-width:640px;margin:44px auto 0;background:#fff;border:3px solid var(--navy);border-radius:24px;padding:34px 30px 30px;box-shadow:7px 7px 0 var(--navy);text-align:center}
+  .atelier-flag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:16px;border:2px solid var(--navy)}
+  .atelier-offer h3{font-size:24px;margin-bottom:6px}
+  .atelier-offer .offer-sub{color:var(--ink-soft);font-size:16px;margin-bottom:18px}
+  .atelier-offer ul{list-style:none;text-align:left;max-width:420px;margin:0 auto 8px}
+  .atelier-offer li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-weight:700;font-size:17px}
+  .atelier-offer li:last-child{border-bottom:0}
+  .atelier-price{font-family:'Baloo 2','Nunito',sans-serif;font-size:44px;font-weight:800;color:var(--navy);margin:14px 0 2px}
+  .atelier-price small{font-size:16px;font-family:'Nunito',sans-serif;font-weight:800;color:var(--ink-soft)}
+  .atelier-note{font-size:14px;color:var(--muted);margin-top:14px}
+  .atelier-perks{list-style:none;max-width:640px;margin:28px auto 0;text-align:left}
+  .atelier-perks li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-weight:700;font-size:16px}
+
   /* ---------- fechamento ---------- */
   .closing{background:linear-gradient(180deg,var(--cream),var(--yellow-soft));text-align:center}
   .closing .btn{margin-top:8px}
@@ -166,6 +189,8 @@ fbq('track','PageView');
     .bonus-card{padding:28px}
     .price-card{grid-template-columns:1fr;padding:36px 24px;text-align:center}
     .price-cover{max-width:300px;margin:0 auto}
+    .atelier-build{grid-template-columns:1fr}
+    .atelier-offer{padding:26px 20px}
     .big-price{font-size:52px}
   }
   @media (max-width:520px){
@@ -398,6 +423,54 @@ fbq('track','PageView');
     <h2>Achetez en toute tranquillité</h2>
     <p>Nous souhaitons que vous puissiez découvrir votre kit en toute sérénité.</p>
     <p>Vous bénéficiez d'une <strong>garantie de 7 jours</strong>, conformément aux conditions de remboursement applicables à votre commande.</p>
+  </div>
+</section>
+
+<!-- ============ ATELIER DIY ============ -->
+<section class="atelier-sec" id="atelier">
+  <div class="wrap center">
+    <p class="eyebrow">Un complément facultatif</p>
+    <h2>ATELIER <span class="hl">PETITS INGÉNIEURS</span> À LA MAISON</h2>
+    <p class="lead">Et si votre enfant pouvait créer ses propres petits jouets avec des matériaux simples du quotidien ?</p>
+    <p class="lead" style="margin-top:10px">Découvrez des idées de créations DIY à réaliser à la maison, avec des projets ludiques et des matériaux faciles à trouver.</p>
+    <p class="lead" style="margin-top:10px">Une collection de tutoriels vidéo pour découvrir différentes idées de fabrication et partager des moments créatifs.</p>
+    <div class="atelier-video-frame">
+      <video controls playsinline preload="metadata" poster="assets/anuncio-kit-tea-fr-v2-web-poster.jpg" width="720" height="1280" aria-label="Annonce du Kit d'activités TSA, avec l'Atelier Petits Ingénieurs en bonus au paiement">
+        <source src="assets/anuncio-kit-tea-fr-v2-web.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="atelier-build">
+      <article>
+        <img src="assets/atelier-carrinhos.webp" width="800" height="800" loading="lazy" alt="Petite voiture artisanale en carton avec des roues en bouchons colorés, tenue par des mains d'enfant">
+        <div class="body"><h3>Petites voitures artisanales</h3><p>Le carton et les bouchons deviennent de vraies petites voitures qui roulent, avec un essieu et des roues qui tournent.</p></div>
+      </article>
+      <article>
+        <img src="assets/atelier-jogos.webp" width="675" height="800" loading="lazy" alt="Jeu de plateau artisanal dessiné sur du carton, avec des pions colorés et un parcours numéroté">
+        <div class="body"><h3>Jeux et défis manuels</h3><p>Plateaux de jeu, parcours et défis de visée et d'équilibre, à jouer avec toute la famille.</p></div>
+      </article>
+      <article>
+        <img src="assets/atelier-catapulta.webp" width="736" height="736" loading="lazy" alt="Catapulte artisanale faite de bâtonnets de glace fixés avec des élastiques et un bouchon comme lanceur">
+        <div class="body"><h3>Carton, bâtonnets et élastiques</h3><p>Catapultes et inventions avec les trois matériaux magiques que l'on trouve dans toutes les maisons.</p></div>
+      </article>
+    </div>
+    <div class="atelier-offer">
+      <span class="atelier-flag">Un complément facultatif</span>
+      <h3>PACK VIDÉOS DIY — PETITS INGÉNIEURS À LA MAISON</h3>
+      <p class="offer-sub">Des tutoriels vidéo pour construire de vrais jouets qui fonctionnent, avec du carton et des matériaux simples de la maison.</p>
+      <ul>
+        <li><span class="check">✓</span>14 leçons vidéo</li>
+        <li><span class="check">✓</span>6 leçons originales</li>
+        <li><span class="check">✓</span>8 nouvelles leçons — module Nouveaux jouets DIY</li>
+      </ul>
+      <p class="atelier-price">9 € <small>— Paiement unique</small></p>
+      <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">JE DÉCOUVRE LE PACK VIDÉOS DIY</a>
+      <p class="atelier-note">Ce produit n'est pas inclus dans les 100 fiches PDF du Kit TSA. C'est un achat supplémentaire et facultatif, proposé en option au moment du paiement.</p>
+    </div>
+    <ul class="atelier-perks">
+      <li><span class="check">✓</span>Pas besoin d'imprimante : tous les projets se font à la main.</li>
+      <li><span class="check">✓</span>Des matériaux que vous avez déjà à la maison : carton, bâtonnets, élastiques, bouchons et ciseaux.</li>
+      <li><span class="check">✓</span>Tutoriels vidéo faciles à suivre grâce aux images, à regarder sur téléphone, tablette ou TV.</li>
+    </ul>
   </div>
 </section>
 
