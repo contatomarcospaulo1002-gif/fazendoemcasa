@@ -197,6 +197,21 @@ fbq('track','PageView');
     .cat-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
   }
+
+  /* ---------- CTA fixe bas de page ---------- */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(23,63,112,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s ease}
+  .sticky-cta.visible{transform:translateY(0)}
+  .sticky-cta-inner{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+  .sticky-cta-info{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+  .sticky-cta-price{font-family:'Baloo 2','Nunito',sans-serif;font-size:18px;font-weight:800;color:var(--navy);white-space:nowrap}
+  .sticky-cta-sub{font-size:12px;font-weight:700;color:var(--muted)}
+  .sticky-cta .btn{display:block;text-align:center;padding:13px 20px;font-size:15px}
+  @media (min-width:861px){
+    .sticky-cta-inner{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;max-width:720px}
+    .sticky-cta-info{flex-direction:column;align-items:flex-start;gap:0}
+    .sticky-cta .btn{flex:0 0 auto;padding:12px 28px;font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 </style>
 </head>
 <body>
@@ -528,6 +543,36 @@ fbq('track','PageView');
   <p>© 2026 Kit d'activités TSA — fazendoemcasa.com</p>
   <p>Support d'activités à utiliser à la maison. Il ne remplace pas un accompagnement éducatif, médical ou thérapeutique.</p>
 </footer>
+
+<!-- ============ CTA FIXO ============ -->
+<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Acheter le kit">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-info">
+      <span class="sticky-cta-price">100 fiches PDF — 17&nbsp;€</span>
+      <span class="sticky-cta-sub">Paiement unique • Accès immédiat</span>
+    </div>
+    <a class="btn" href="https://pay.hotmart.com/G108507678N?checkoutMode=10" target="_blank" rel="noopener">JE TÉLÉCHARGE MES 100 FICHES</a>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('sticky-cta');
+  var hero=document.querySelector('.hero');
+  if(!bar||!hero)return;
+  function setPad(){document.body.style.paddingBottom=bar.classList.contains('visible')?bar.offsetHeight+'px':'';}
+  function show(past){bar.classList.toggle('visible',past);setPad();}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      var r=entries[0];
+      show(!r.isIntersecting&&r.boundingClientRect.top<0);
+    },{threshold:0});
+    io.observe(hero);
+  }else{
+    window.addEventListener('scroll',function(){show(window.scrollY>hero.offsetHeight-80);},{passive:true});
+  }
+  window.addEventListener('resize',setPad);
+})();
+</script>
 
 </body>
 </html>
