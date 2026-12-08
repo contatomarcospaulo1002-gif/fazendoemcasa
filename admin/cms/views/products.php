@@ -130,7 +130,7 @@ if (!Db::connected() || !Db::tableExists('cms_products')) {
       </label>
       <label class="cms-field">
         <span>ID do pixel Meta</span>
-        <input type="text" id="mp-pixel" inputmode="numeric" maxlength="32" placeholder="2111475296169479">
+        <input type="text" id="mp-pixel" inputmode="numeric" maxlength="32" placeholder="3006211113066499">
         <small>Só números. Deixa vazio se este produto não tiver pixel.</small>
       </label>
       <label class="cms-field">
