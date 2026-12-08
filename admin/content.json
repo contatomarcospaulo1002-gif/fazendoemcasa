@@ -91,7 +91,7 @@
   "como.passos.3": "<strong>Lê as indicações iniciais</strong> e escolhe o teu nível.",
   "como.passos.4": "<strong>Imprime o calendário</strong> e afixa num sítio à vista.",
   "como.passos.5": "<strong>Em cada dia de treino:</strong> aquecimento, parte principal, retorno à calma, visto no calendário.",
-  "hero.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "hero.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "hero.cta.text": "Quero o guia 28 dias em casa por 14,90 €",
   "incluido.lead": "Um PDF A4 de 15 páginas. Tudo o que está nesta lista faz parte do guia; nada aqui é material que não existe.",
   "niveis.kicker": "Níveis",
@@ -102,7 +102,7 @@
   "receitas.nota": "Opção disponível no checkout, <strong>adicional ao guia</strong>.",
   "como.passos.h3": "Como funciona, do pagamento ao primeiro treino",
   "depoimentos.h2": "Quem já seguiu o guia",
-  "final.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "final.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "final.cta.text": "Quero o guia 28 dias em casa por 14,90 €",
   "header.nav.faq": "Perguntas frequentes",
   "incluido.item1": "<strong>Guia principal em PDF</strong>, A4, 15 páginas, com fotografias de referência",
@@ -133,7 +133,7 @@
   "como.semana2.h3": "Semana 2",
   "como.semana3.h3": "Semana 3",
   "como.semana4.h3": "Semana 4",
-  "header.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "header.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "header.cta.text": "Quero o guia",
   "header.nav.como": "Como funciona",
   "hero.guia.thumb": {
@@ -148,7 +148,7 @@
     "label": "Treino em casa — agachamento ou prancha"
   },
   "incluido.kicker": "Incluído",
-  "oferta.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "oferta.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "oferta.cta.text": "Quero o guia por 14,90 €",
   "oferta.includes": "Inclui",
   "programa.kicker": "O programa",
@@ -253,7 +253,7 @@
   "programa.card4.h3": "Calendário de acompanhamento",
   "programa.card5.h3": "Hábitos saudáveis",
   "programa.card6.h3": "Escala de esforço de 0 a 10",
-  "programa.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "programa.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "programa.cta.text": "Quero o guia por 14,90&nbsp;€",
   "programa.media.s1": {
     "alt": "",
@@ -396,7 +396,7 @@
   },
   "depoimentos.card3.quote": "",
   "depoimentos.empty.title": "Ainda não há testemunhos publicados nesta página.",
-  "gallery.photos.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "gallery.photos.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "gallery.photos.cta.text": "Quero o guia 28 dias em casa por 14,90 €",
   "gallery.photos.s1.after": {
     "alt": "Exemplo: fotografia depois (substituir no painel admin)",
@@ -462,7 +462,7 @@
   },
   "header.nav.incluido.href": "#incluido",
   "header.nav.programa.href": "#programa",
-  "gallery.comments.cta.href": "https://pay.hotmart.com/T108490682Y",
+  "gallery.comments.cta.href": "https://pay.hotmart.com/T108490682Y?checkoutMode=10",
   "gallery.comments.cta.text": "Quero começar o plano",
   "gallery.comments.s1.image": {
     "alt": "Exemplo de mensagem autorizada (substituir no painel admin)",

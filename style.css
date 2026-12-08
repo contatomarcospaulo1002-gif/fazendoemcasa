@@ -266,8 +266,8 @@ p:last-child { margin-bottom: 0; }
   object-position: left center;
 }
 .brand-logo[hidden] { display: none; }
-.brand:has(.brand-logo:not([hidden])) .brand-mark { display: none; }
 .brand-text {
+  white-space: nowrap;
   font-size: 1rem;
   line-height: 1.05;
   text-transform: lowercase;
@@ -2102,6 +2102,9 @@ p.seller:last-child { margin-bottom: 0; }
 
 @media (max-width: 400px) {
   .wrap { width: min(100% - 1.75rem, var(--max)); }
+  .brand { gap: .4rem; }
+  .brand-mark { width: 32px; height: 32px; font-size: .85rem; }
+  .brand-logo { height: 32px; }
   .brand-text { font-size: .92rem; }
   .price-value { font-size: 2.15rem; }
   .offer-head { padding: 1.25rem 1.15rem; }
