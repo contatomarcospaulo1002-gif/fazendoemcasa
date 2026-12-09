@@ -21,6 +21,9 @@ Options -Indexes
   RewriteRule (^|/)\.env$ - [F,L]
   RewriteRule (^|/)docker\.env$ - [F,L]
   RewriteRule (^|/)admin/config\.local\.php$ - [F,L]
+  # App 28 Dias em Casa: segredo do webhook e código interno nunca servidos
+  RewriteRule ^app/config\.local\.php$ - [F,L]
+  RewriteRule ^app/lib/ - [F,L]
 
   # Dados internos do painel: nunca servidos como ficheiro estático.
   # O conteúdo legítimo chega ao painel por admin/api/content.php (com sessão).
@@ -57,3 +60,4 @@ Options -Indexes
   AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
 </IfModule>
 # php -- END cPanel-generated handler, do not edit
+

@@ -1,0 +1,159 @@
+/* 28 Dias em Casa — app. Identidade: creme + verde-escuro #1f5c45 + lima.
+ * Mobile-first (390px), baseado nas variáveis da LP 28-dias-br. */
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --ink: #14201b;
+  --muted: #5c625e;
+  --line: #e4ddd3;
+  --accent: #1f5c45;
+  --accent-hover: #174833;
+  --accent-deep: #14382a;
+  --accent-soft: #e8f2ec;
+  --lime: #a8d92e;
+  --lime-dark: #8fbf1d;
+  --sand: #ebe4d8;
+  --dark: #10241c;
+  --on-dark: #f3f1ea;
+  --danger: #8a2f2f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+.lead { font-size: 1.05rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+.app-wrap { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+
+/* Cabeçalho */
+.app-header { background: var(--dark); color: var(--on-dark); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.brand { display: inline-flex; align-items: baseline; gap: 6px; color: var(--on-dark); text-decoration: none; }
+.brand-mark {
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--on-dark);
+  font-weight: 800; font-size: 1.05rem; line-height: 1;
+  border-bottom: 3px solid var(--lime);
+}
+.brand-text { font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }
+.app-nav { display: flex; gap: 4px; }
+.app-nav a {
+  color: var(--on-dark); text-decoration: none; font-weight: 600;
+  font-size: .92rem; padding: 8px 10px; border-radius: 8px;
+}
+.app-nav a.active, .app-nav a:hover { background: rgba(255, 255, 255, .12); }
+.user-line { font-size: .8rem; color: var(--muted); margin: 10px auto 0; }
+
+/* Cartões */
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px; margin: 14px 0;
+  box-shadow: 0 1px 3px rgba(20, 32, 27, .06);
+}
+.kicker {
+  margin: 0 0 6px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+.check-list { padding-left: 1.1rem; margin: .5rem 0; }
+.check-list li { margin-bottom: .35rem; }
+.check-list li::marker { content: "✓  "; color: var(--accent); font-weight: 700; }
+
+/* Botões */
+.btn-app, .btn-done {
+  background: var(--accent); border: 1px solid var(--accent);
+  color: #fff; font-weight: 700; border-radius: 10px;
+  padding: 12px 18px; min-height: 48px;
+}
+.btn-app:hover, .btn-app:focus-visible { background: var(--accent-hover); color: #fff; }
+.btn-done { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); }
+.btn-outline-app {
+  border: 1px solid var(--accent); color: var(--accent);
+  background: transparent; font-weight: 600; border-radius: 10px;
+  padding: 10px 14px; min-height: 44px;
+}
+.btn-outline-app:hover { background: var(--accent-soft); color: var(--accent-deep); }
+.btn-outline-app:disabled { opacity: .45; }
+.btn-level { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; padding: 10px 4px; }
+.btn-level.active { background: var(--accent); color: #fff; }
+.btn-level:not(.active):hover { background: var(--accent-soft); }
+.level-form .btn-group { display: flex; }
+.level-form .btn-group .btn { flex: 1; }
+
+/* Progresso */
+.progress { background: var(--sand); border-radius: 999px; height: 12px; overflow: hidden; }
+.progress-bar { background: var(--accent); border-radius: 999px; }
+.progress-count { font-size: 1.25rem; color: var(--accent-deep); }
+
+/* Lista de treinos */
+.workout-list { list-style: none; margin: 0; padding: 0; }
+.workout-item { border-top: 1px solid var(--line); }
+.workout-item:first-child { border-top: 0; }
+.workout-item a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 2px; color: var(--ink); text-decoration: none;
+}
+.workout-item a:hover .workout-title { color: var(--accent); }
+.workout-check {
+  flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid var(--accent); display: inline-grid; place-items: center;
+  color: #fff; font-weight: 800; font-size: .85rem; line-height: 1;
+}
+.workout-item.done .workout-check { background: var(--accent); }
+.workout-info { flex: 1; display: flex; flex-direction: column; }
+.workout-title { font-weight: 700; }
+.workout-meta { font-size: .85rem; color: var(--muted); }
+.workout-arrow { font-size: 1.4rem; color: var(--accent); line-height: 1; }
+.workout-meta-line { color: var(--muted); font-size: .92rem; margin: 0 0 .5rem; }
+
+/* Cronômetro */
+.timer-card { border: 2px solid var(--accent); }
+.timer-phase { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; }
+.timer-step { font-size: 1.25rem; font-weight: 700; margin: 4px 0 2px; }
+.timer-clock {
+  font-size: 3.4rem; font-weight: 800; line-height: 1.1; text-align: center;
+  font-variant-numeric: tabular-nums; color: var(--accent-deep); margin: 6px 0 10px;
+}
+.timer-clock.rest { color: var(--muted); }
+.timer-progress { margin-bottom: 12px; }
+.timer-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.timer-controls .btn-app { flex: 1 1 100%; }
+.timer-controls .btn-outline-app { flex: 1 1 30%; }
+
+/* Exercícios */
+.exercise-img {
+  width: 100%; max-width: 340px; height: auto; display: block;
+  margin: 6px auto 12px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--line);
+}
+.block-list { margin: .25rem 0 .75rem; padding-left: 1.2rem; }
+.block-list li { margin-bottom: .3rem; }
+
+/* Rodapé */
+.app-footer { margin: 28px 0 0; padding: 18px 0 28px; background: var(--dark); color: var(--on-dark); }
+.app-footer p { font-size: .85rem; }
+.app-footer .muted { color: #b9c6bd; }
+
+/* Login */
+.login-card { margin-top: 18px; }
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(31, 92, 69, .2); }
+
+@media (min-width: 560px) {
+  .timer-clock { font-size: 4rem; }
+}
