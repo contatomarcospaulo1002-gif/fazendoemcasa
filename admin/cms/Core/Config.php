@@ -77,6 +77,8 @@ final class Config
             'admin', 'docs', 'scripts', 'docker', 'user', 'img', 'video',
             '.git', '.github', '.vscode', '.well-known', 'node_modules',
             'vendor', 'backups', 'tmp', 'cache',
+            // Web app 28 Dias em Casa: aplicação PHP, não é projeto do CMS.
+            'app',
         ];
         $configured = $this->get('discovery_exclusions', null);
         if (!is_array($configured)) {
@@ -93,3 +95,4 @@ final class Config
         return is_array($db) ? $db : [];
     }
 }
+
