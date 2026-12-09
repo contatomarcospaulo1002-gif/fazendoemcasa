@@ -2,7 +2,10 @@
 # Corre as migrations do CMS durante o deploy.
 # O `php` do servidor é CGI (não CLI), por isso procura um binário PHP CLI
 # (php-cli ou um binário versionado) e só corre o migrate.php com ele.
-# Se nenhum binário CLI existir, falha em voz alta em vez de fingir que correu.
+# Se nenhum binário CLI existir, avisa e sai com 0: o deploy publica o
+# código na mesma e a migração fica para o painel (Admin → Migrations),
+# em /admin/cms-migrations.php. Sem isto, todos os deploys falhavam por
+# falta de CLI mesmo sem nada pendente.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -17,5 +20,5 @@ for bin in php-cli php8.4 php8.3 php8.2 php8.1 php8.0 php7.4 php; do
   fi
 done
 
-echo "ERRO: nenhum binário PHP CLI encontrado no servidor (php-cli, php8.4, php8.3, php8.2, php8.1, php8.0, php7.4, php)." >&2
-exit 1
+echo "AVISO: sem PHP CLI no servidor — migração NÃO aplicada; aplica-a no painel Admin → Migrations (/admin/cms-migrations.php)." >&2
+exit 0
