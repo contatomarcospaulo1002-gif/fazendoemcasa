@@ -1440,6 +1440,8 @@ p:last-child { margin-bottom: 0; }
   font-weight: 800;
   pointer-events: none;
 }
+/* depoimento com imagem: sem o glifo decorativo sobre a imagem */
+.testimonial-card:has(img)::before { display: none; }
 .testimonial-quote {
   margin: 0;
   font-size: .94rem;
