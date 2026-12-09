@@ -13,25 +13,32 @@ declare(strict_types=1);
  * CAKTO_WEBHOOK_SECRET. Sem o segredo, a origem NÃO é verificada por
  * assinatura e o webhook valida só os campos do payload (ver abaixo).
  *
- * Formato da entrega (docs.cakto.com.br/conceitos/webhooks):
- *   POST application/json, User-Agent CaktoBot/1.0
+ * Formato da entrega (docs.cakto.com.br/conceitos/webhooks + payload real
+ * de 09/12/2026, pedido 4gnhKd9): POST application/json,
+ * User-Agent CaktoBot/1.0
  *   Headers: X-Cakto-Timestamp (unix, segundos),
  *            X-Cakto-Signature: v1=<hmac-sha256> do corpo (byte a byte)
- *   Corpo: {secret, event, data} — data é o pedido (47 campos).
- *   Evento: purchase_approved; data.status: paid; data.offer_type:
- *   main | orderbump | upsell | downsell. O bump chega como pedido
- *   próprio (offer_type=orderbump, parent_order=refId do pedido principal).
- *   data.id é o id do pedido (chave de deduplicação).
+ *   Corpo: {secret, event, data} — e `data` é uma LISTA de pedidos quando
+ *   o webhook é do tipo "Agrupado" (o padrão da Cakto): um item por
+ *   produto da compra — principal + cada order bump — todos com o mesmo
+ *   `paidAt` e o mesmo `customer`. Também aceita `data` como pedido único
+ *   (objeto), o formato documentado.
+ *   Evento: purchase_approved; cada item tem status "paid" (ou "approved")
+ *   e offer_type: main | orderbump | upsell | downsell. O bump chega como
+ *   pedido próprio (offer_type=orderbump, parent_order=refId do principal).
+ *   Cada item tem o seu `id` (chave de deduplicação) e o `refId` curto
+ *   que aparece no painel da Cakto (ex.: 4gnhKd9).
  *
- * Regras de liberação (todas têm de valer):
- *   1. event = purchase_approved e data.status = paid.
- *   2. O pedido é o Order Bump "Acesso ao App 28 Dias em Casa" (R$ 14,90):
+ * Regras de liberação (por item; todas têm de valer):
+ *   1. event = purchase_approved e item.status = paid (ou approved).
+ *   2. O item é o Order Bump "Acesso ao App 28 Dias em Casa" (R$ 14,90):
  *      nome do produto contém "Acesso ao App", ou id do produto igual ao
  *      configurado, ou (offer_type=orderbump e offer.price=14.90 BRL).
- *   3. data.customer.email válido.
+ *   3. item.customer.email válido.
  * Só então o e-mail é ativado em app_users (insert ou update active=1).
  * Idempotente por id do pedido (app_webhook_log). Reembolso/chargeback do
- * mesmo produto desativa o e-mail.
+ * mesmo produto desativa o e-mail. Itens que não são o bump do App são
+ * ignorados (compra só do kit, por exemplo) — é o comportamento esperado.
  *
  * Respostas: 200 = recebido (processado ou ignorado, com o motivo em
  * `result`); 400 = corpo inválido; 401 = assinatura inválida; 405 = método
@@ -121,13 +128,32 @@ if (!is_array($payload) || !isset($payload['event'], $payload['data']) || !is_ar
 }
 
 $event = (string) $payload['event'];
-$data = $payload['data'];
-$orderId = isset($data['id']) && is_string($data['id']) ? $data['id'] : null;
-$email = isset($data['customer']['email']) && is_string($data['customer']['email'])
-    ? strtolower(trim($data['customer']['email']))
+
+// Normalização: "data" pode ser um pedido único (objeto) ou uma LISTA de
+// pedidos (webhook "Agrupado" — um item por produto da compra). Sem isto,
+// $data['status'] de uma lista é nulo e o evento é ignorado como
+// "ignored_status" (foi o que aconteceu com o pedido 4gnhKd9).
+$rawData = $payload['data'];
+if (isset($rawData[0]) && is_array($rawData[0])) {
+    $items = array_values($rawData);
+} elseif ($rawData === []) {
+    $items = [];
+} else {
+    $items = [$rawData];
+}
+$items = array_values(array_filter($items, 'is_array'));
+if ($items === []) {
+    app28_webhook_json(['ok' => true, 'result' => 'ignored_empty']);
+}
+
+// Campos do primeiro item, só para o registo de erros de assinatura.
+$firstItem = $items[0];
+$orderId = isset($firstItem['id']) && is_string($firstItem['id']) ? $firstItem['id'] : null;
+$email = isset($firstItem['customer']['email']) && is_string($firstItem['customer']['email'])
+    ? strtolower(trim($firstItem['customer']['email']))
     : null;
-$productName = isset($data['product']['name']) && is_string($data['product']['name'])
-    ? $data['product']['name']
+$productName = isset($firstItem['product']['name']) && is_string($firstItem['product']['name'])
+    ? $firstItem['product']['name']
     : null;
 
 // --- Verificação da origem (HMAC, recomendado pela Cakto) ---
@@ -170,79 +196,116 @@ if (!in_array($event, ['purchase_approved', 'refund', 'chargeback'], true)) {
     app28_webhook_json(['ok' => true, 'result' => 'ignored_event']);
 }
 
-// --- Validação do payload ---
-if ($event === 'purchase_approved' && (string) ($data['status'] ?? '') !== 'paid') {
-    app28_webhook_log($event, $orderId, $email, $productName, 'ignored_status', $sigFlag . ' status=' . (string) ($data['status'] ?? ''));
-    app28_webhook_json(['ok' => true, 'result' => 'ignored_status']);
-}
+// --- Processa cada pedido da entrega (um por produto da compra) ---
+$activated = 0;
+$deactivated = 0;
+$dbError = false;
+$firstResult = null;
+foreach ($items as $item) {
+    $itemOrderId = isset($item['id']) && is_string($item['id']) ? $item['id'] : null;
+    $itemEmail = isset($item['customer']['email']) && is_string($item['customer']['email'])
+        ? strtolower(trim($item['customer']['email']))
+        : null;
+    $itemProduct = isset($item['product']['name']) && is_string($item['product']['name'])
+        ? $item['product']['name']
+        : null;
+    $itemStatus = (string) ($item['status'] ?? '');
 
-if (!app28_is_app_bump($data)) {
-    app28_webhook_log($event, $orderId, $email, $productName, 'ignored_not_app_bump', $sigFlag);
-    app28_webhook_json(['ok' => true, 'result' => 'ignored_not_app_bump']);
-}
-
-if ($email === null || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    app28_webhook_log($event, $orderId, null, $productName, 'invalid_email', $sigFlag);
-    app28_webhook_json(['ok' => true, 'result' => 'invalid_email']);
-}
-
-if ($orderId === null || $orderId === '') {
-    app28_webhook_log($event, null, $email, $productName, 'invalid_order', $sigFlag);
-    app28_webhook_json(['ok' => true, 'result' => 'invalid_order']);
-}
-
-// --- Base de dados: idempotência + ativação/desativação ---
-try {
-    $pdo = Db::pdo();
-    if (!$pdo instanceof PDO) {
-        throw new \RuntimeException('Base de dados indisponível.');
-    }
-    $pdo->beginTransaction();
-
-    $existing = Db::one(
-        "SELECT id FROM app_webhook_log WHERE order_id = :oid AND event = :event
-         AND result IN ('activated', 'deactivated', 'duplicate') LIMIT 1",
-        ['oid' => $orderId, 'event' => $event]
-    );
-    if ($existing !== null) {
-        $pdo->commit();
-        app28_webhook_log($event, $orderId, $email, $productName, 'duplicate', $sigFlag);
-        app28_webhook_json(['ok' => true, 'result' => 'duplicate']);
+    // Validação do estado do pedido.
+    if ($event === 'purchase_approved' && !in_array($itemStatus, ['paid', 'approved'], true)) {
+        app28_webhook_log($event, $itemOrderId, $itemEmail, $itemProduct, 'ignored_status', $sigFlag . ' status=' . $itemStatus);
+        $firstResult ??= 'ignored_status';
+        continue;
     }
 
-    if ($event === 'purchase_approved') {
+    if (!app28_is_app_bump($item)) {
+        app28_webhook_log($event, $itemOrderId, $itemEmail, $itemProduct, 'ignored_not_app_bump', $sigFlag);
+        $firstResult ??= 'ignored_not_app_bump';
+        continue;
+    }
+
+    if ($itemEmail === null || !filter_var($itemEmail, FILTER_VALIDATE_EMAIL)) {
+        app28_webhook_log($event, $itemOrderId, null, $itemProduct, 'invalid_email', $sigFlag);
+        $firstResult ??= 'invalid_email';
+        continue;
+    }
+
+    if ($itemOrderId === null || $itemOrderId === '') {
+        app28_webhook_log($event, null, $itemEmail, $itemProduct, 'invalid_order', $sigFlag);
+        $firstResult ??= 'invalid_order';
+        continue;
+    }
+
+    // Base de dados: idempotência + ativação/desativação.
+    try {
+        $pdo = Db::pdo();
+        if (!$pdo instanceof PDO) {
+            throw new \RuntimeException('Base de dados indisponível.');
+        }
+        $pdo->beginTransaction();
+
+        $existing = Db::one(
+            "SELECT id FROM app_webhook_log WHERE order_id = :oid AND event = :event
+             AND result IN ('activated', 'deactivated', 'duplicate') LIMIT 1",
+            ['oid' => $itemOrderId, 'event' => $event]
+        );
+        if ($existing !== null) {
+            $pdo->commit();
+            app28_webhook_log($event, $itemOrderId, $itemEmail, $itemProduct, 'duplicate', $sigFlag);
+            $firstResult ??= 'duplicate';
+            continue;
+        }
+
+        if ($event === 'purchase_approved') {
+            Db::run(
+                'INSERT INTO app_users (email, active, source, cakto_order_id)
+                 VALUES (:email, 1, :source, :oid)
+                 ON DUPLICATE KEY UPDATE active = 1, source = :source2,
+                 cakto_order_id = VALUES(cakto_order_id), updated_at = CURRENT_TIMESTAMP',
+                ['email' => $itemEmail, 'source' => 'webhook', 'source2' => 'webhook', 'oid' => $itemOrderId]
+            );
+            Db::run(
+                'INSERT INTO app_webhook_log (event, order_id, email, product, result, detail)
+                 VALUES (:event, :oid, :email, :product, :result, :detail)',
+                ['event' => $event, 'oid' => $itemOrderId, 'email' => $itemEmail, 'product' => $itemProduct, 'result' => 'activated', 'detail' => $sigFlag]
+            );
+            $pdo->commit();
+            $activated++;
+            $firstResult ??= 'activated';
+            continue;
+        }
+
+        // refund / chargeback do bump: tira o acesso.
         Db::run(
-            'INSERT INTO app_users (email, active, source, cakto_order_id)
-             VALUES (:email, 1, :source, :oid)
-             ON DUPLICATE KEY UPDATE active = 1, source = :source2,
-             cakto_order_id = VALUES(cakto_order_id), updated_at = CURRENT_TIMESTAMP',
-            ['email' => $email, 'source' => 'webhook', 'source2' => 'webhook', 'oid' => $orderId]
+            'UPDATE app_users SET active = 0, updated_at = CURRENT_TIMESTAMP WHERE email = :email',
+            ['email' => $itemEmail]
         );
         Db::run(
             'INSERT INTO app_webhook_log (event, order_id, email, product, result, detail)
              VALUES (:event, :oid, :email, :product, :result, :detail)',
-            ['event' => $event, 'oid' => $orderId, 'email' => $email, 'product' => $productName, 'result' => 'activated', 'detail' => $sigFlag]
+            ['event' => $event, 'oid' => $itemOrderId, 'email' => $itemEmail, 'product' => $itemProduct, 'result' => 'deactivated', 'detail' => $sigFlag]
         );
         $pdo->commit();
-        app28_webhook_json(['ok' => true, 'result' => 'activated']);
+        $deactivated++;
+        $firstResult ??= 'deactivated';
+    } catch (\Throwable $e) {
+        if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('[app28 webhook] erro: ' . $e->getMessage());
+        $dbError = true;
+        $firstResult ??= 'db_error';
     }
+}
 
-    // refund / chargeback do bump: tira o acesso.
-    Db::run(
-        'UPDATE app_users SET active = 0, updated_at = CURRENT_TIMESTAMP WHERE email = :email',
-        ['email' => $email]
-    );
-    Db::run(
-        'INSERT INTO app_webhook_log (event, order_id, email, product, result, detail)
-         VALUES (:event, :oid, :email, :product, :result, :detail)',
-        ['event' => $event, 'oid' => $orderId, 'email' => $email, 'product' => $productName, 'result' => 'deactivated', 'detail' => $sigFlag]
-    );
-    $pdo->commit();
-    app28_webhook_json(['ok' => true, 'result' => 'deactivated']);
-} catch (\Throwable $e) {
-    if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) {
-        $pdo->rollBack();
-    }
-    error_log('[app28 webhook] erro: ' . $e->getMessage());
+// Resposta agregada: ativado se algum item do App foi ativado.
+if ($activated > 0) {
+    app28_webhook_json(['ok' => true, 'result' => 'activated', 'activated' => $activated, 'items' => count($items)]);
+}
+if ($deactivated > 0) {
+    app28_webhook_json(['ok' => true, 'result' => 'deactivated', 'deactivated' => $deactivated, 'items' => count($items)]);
+}
+if ($dbError) {
     app28_webhook_json(['ok' => false, 'error' => 'db'], 500);
 }
+app28_webhook_json(['ok' => true, 'result' => $firstResult ?? 'ignored_not_app_bump', 'items' => count($items)]);
