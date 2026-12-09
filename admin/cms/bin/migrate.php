@@ -12,7 +12,8 @@ declare(strict_types=1);
 
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
-    exit;
+    fwrite(STDERR, "migrate.php: requer PHP CLI (SAPI atual: " . PHP_SAPI . ").\n");
+    exit(1);
 }
 
 require dirname(__DIR__) . '/bootstrap.php';
