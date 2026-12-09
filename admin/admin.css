@@ -171,6 +171,19 @@ a { color: var(--adm-accent); }
   color: #fff;
   border-color: var(--adm-accent);
 }
+.app-nav a {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--adm-muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.app-nav a:hover { color: var(--adm-accent); background: var(--adm-accent-soft); }
 
 .app-workspace {
   display: grid;
