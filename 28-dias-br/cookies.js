@@ -7,6 +7,10 @@
   var settingsLinks = document.querySelectorAll("a[data-cookie-settings]");
   var pixelLoaded = false;
   var trackingAllowed = false;
+  var pageViewSent = false;
+  // Só a /28-dias-br/ marca o <html> com este atributo. Sem ele, o Pixel
+  // continua esperando o aceite (páginas em que o consentimento é obrigatório).
+  var pixelNoticeOnly = document.documentElement.getAttribute("data-pixel-notice") === "informational";
 
   function getConsent() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -105,12 +109,16 @@
         guardFbq();
         if (typeof fbq === "function") {
           fbq("consent", "grant");
-          fbq("track", "PageView");
+          if (!pageViewSent) {
+            fbq("track", "PageView");
+            pageViewSent = true;
+          }
         }
       } catch (e) {}
       return;
     }
     pixelLoaded = true;
+    pageViewSent = true;
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
       n = f.fbq = function () {
@@ -137,11 +145,16 @@
   }
 
   window.hasTrackingConsent = function () {
+    if (pixelNoticeOnly) return trackingAllowed;
     return trackingAllowed && getConsent() === "accepted";
   };
 
   var consent = getConsent();
-  if (consent === "accepted") {
+  if (pixelNoticeOnly) {
+    loadPixel();
+    if (consent) hideBanner();
+    else showBanner();
+  } else if (consent === "accepted") {
     hideBanner();
     loadPixel();
   } else if (consent === "refused") {
@@ -153,13 +166,19 @@
 
   if (btnAccept) {
     btnAccept.addEventListener("click", function () {
-      setConsent("accepted");
+      setConsent(pixelNoticeOnly ? "noticed" : "accepted");
       hideBanner();
-      loadPixel();
+      if (!pixelNoticeOnly) loadPixel();
     });
   }
 
   function onRefuseCapture(ev) {
+    if (pixelNoticeOnly) {
+      setConsent("noticed");
+      hideBanner();
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      return;
+    }
     trackingAllowed = false;
     setConsent("refused");
     revokeTracking();
@@ -192,5 +211,6 @@
     );
   });
 
-  // BR: o Pixel dispara apenas PageView.
+  // /28-dias-br/: init e PageView disparam na abertura, uma vez.
+  // O Ok do aviso só esconde o banner e não envia outro PageView.
 })();
