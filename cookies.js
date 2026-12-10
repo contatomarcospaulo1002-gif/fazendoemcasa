@@ -192,26 +192,7 @@
     );
   });
 
-  document.querySelectorAll("a[data-checkout]").forEach(function (link) {
-    link.addEventListener("click", function (ev) {
-      if (!window.hasTrackingConsent || !window.hasTrackingConsent()) {
-        return;
-      }
-      if (typeof fbq !== "function") {
-        return;
-      }
-      ev.preventDefault();
-      var href = link.href;
-      var navigated = false;
-      function go() {
-        if (navigated) return;
-        navigated = true;
-        window.location.href = href;
-      }
-      try {
-        fbq("track", "InitiateCheckout");
-      } catch (e) {}
-      setTimeout(go, 200);
-    });
-  });
+  // InitiateCheckout REMOVIDO da LP (2026-12-10): o evento era disparado no
+  // clique do botao e duplicava o InitiateCheckout do checkout (Hotmart/Cakto).
+  // Agora o InitiateCheckout dispara so quando o checkout abre.
 })();
