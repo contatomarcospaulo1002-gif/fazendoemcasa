@@ -685,6 +685,77 @@
         html { scroll-behavior: auto; }
         * { transition: none !important; }
       }
+
+      /* ---------- Badges do hero em linha ---------- */
+      .hero-badges {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        max-width: 640px; margin: 0 auto 18px;
+      }
+      .hero-badges span {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: #fff; border: 2px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; font-size: 0.85rem; font-weight: 800; color: var(--navy);
+        box-shadow: 0 3px 10px rgba(18, 58, 109, 0.10);
+      }
+      .hero-badges svg { width: 15px; height: 15px; color: var(--green); flex: none; }
+
+      /* ---------- Carrossel de capas dos modelos ---------- */
+      .carrossel { position: relative; }
+      .carrossel-track {
+        display: flex; gap: 14px; overflow-x: auto;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding: 4px 2px 12px;
+      }
+      .carrossel-track::-webkit-scrollbar { display: none; }
+      .modelo-card {
+        flex: 0 0 86%; scroll-snap-align: center;
+        background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; box-shadow: 0 10px 26px rgba(18, 58, 109, 0.12);
+      }
+      .modelo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
+      .modelo-card .corpo { padding: 14px 16px 16px; text-align: center; }
+      .modelo-card h3 {
+        font-family: "Baloo 2", sans-serif; font-weight: 800; color: var(--navy);
+        font-size: 1.15rem; margin: 0 0 8px; line-height: 1.2;
+      }
+      .modelo-card .tag-video {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--green); color: #fff; font-weight: 800; font-size: 0.85rem;
+        padding: 6px 12px; border-radius: 999px;
+      }
+      .modelo-card .tag-video svg { width: 14px; height: 14px; flex: none; }
+      .carrossel-seta {
+        display: none; position: absolute; top: 36%; z-index: 2;
+        width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff;
+        background: var(--navy); color: #fff; cursor: pointer;
+        align-items: center; justify-content: center;
+        box-shadow: 0 6px 16px rgba(18, 58, 109, 0.30);
+      }
+      .carrossel-seta svg { width: 22px; height: 22px; }
+      .carrossel-seta.prev { left: -8px; }
+      .carrossel-seta.next { right: -8px; }
+      .carrossel-seta:disabled { opacity: 0.35; cursor: default; }
+      @media (min-width: 720px) {
+        .modelo-card { flex-basis: calc(50% - 7px); }
+        .carrossel-seta { display: inline-flex; }
+      }
+
+      /* ---------- Veja por dentro ---------- */
+      .dentro-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 720px) { .dentro-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+      .dentro-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; box-shadow: 0 10px 26px rgba(18, 58, 109, 0.12);
+      }
+      .dentro-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
+      .dentro-card .corpo { padding: 14px 16px 16px; }
+      .dentro-card h3 {
+        font-family: "Baloo 2", sans-serif; font-weight: 800; color: var(--navy);
+        font-size: 1.15rem; margin: 0 0 6px; line-height: 1.2;
+      }
+      .dentro-card p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
+      .dentro-card .materiais { margin-top: 10px; font-size: 0.9rem; }
+      .dentro-card .materiais strong { color: var(--navy); }
     </style>
   </head>
   <body>
@@ -702,6 +773,12 @@
         <h1>E se seu filho transformasse papelão, garrafas e materiais simples em brinquedos de verdade?</h1>
         <p class="lead">Mais de 20 videoaulas ensinando crianças a construir carrinhos, aviõezinhos, invenções e brincadeiras utilizando materiais que você provavelmente já tem em casa.</p>
         <p class="sub">E ainda: PDFs de jogos, desenhos para colorir e atividades para aproveitar muito mais cada momento!</p>
+        <div class="hero-badges" role="list" aria-label="Destaques da Oficina">
+          <span role="listitem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg> Acesso imediato</span>
+          <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> Celular, tablet ou TV</span>
+          <span role="listitem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Vídeos passo a passo</span>
+          <span role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg> Garantia de 7 dias</span>
+        </div>
         <p class="gancho-caro">POR APENAS <strong>R$ 19,90</strong></p>
 
         <figure class="hero-photo" style="margin:0 auto;">
@@ -774,6 +851,71 @@
         <p>Quantas vezes seu filho procura o celular porque não sabe o que fazer?</p>
         <p>Imagine apresentar uma caixa de papelão e mostrar que ela pode se transformar em um carrinho. Uma garrafa pode ganhar uma nova utilidade. Palitos, tampinhas e outros materiais podem virar projetos divertidos.</p>
         <p>Com a Oficina de Férias, a criança acompanha tutoriais e descobre novas possibilidades de criação.</p>
+      </div>
+    </section>
+
+
+    <!-- 2c. Capas dos modelos -->
+    <section id="modelos">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Conheça os projetos</h2>
+          <p>Brinquedos de verdade, feitos com materiais que você já tem em casa — com videoaula passo a passo.</p>
+        </div>
+        <div class="carrossel">
+          <div class="carrossel-track" id="carrosselModelos">
+            <article class="modelo-card">
+              <img src="assets/modelo-caminhaozinho.webp" width="720" height="540" alt="Caminhãozinho de papelão com rodas de tampinhas de garrafa, montado por uma criança" loading="lazy" decoding="async" />
+              <div class="corpo">
+                <h3>Caminhãozinho de papelão</h3>
+                <span class="tag-video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Vídeo passo a passo</span>
+              </div>
+            </article>
+            <article class="modelo-card">
+              <picture>
+                <source type="image/webp" srcset="assets/depois-carrinho.webp" />
+                <img src="assets/depois-carrinho.jpg" width="800" height="600" alt="Carrinho artesanal de papelão pronto, com rodas de tampinhas coloridas, nas mãos de uma criança" loading="lazy" decoding="async" />
+              </picture>
+              <div class="corpo">
+                <h3>Carrinho de papelão</h3>
+                <span class="tag-video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Vídeo passo a passo</span>
+              </div>
+            </article>
+          </div>
+          <button class="carrossel-seta prev" type="button" data-dir="-1" aria-label="Ver modelo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="carrossel-seta next" type="button" data-dir="1" aria-label="Ver próximo modelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2d. Veja por dentro -->
+    <section id="dentro">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Veja por dentro</h2>
+          <p>O que você vê é o que a criança monta — cada projeto tem videoaula passo a passo.</p>
+        </div>
+        <div class="dentro-grid">
+          <article class="dentro-card">
+            <img src="assets/modelo-caminhaozinho.webp" width="720" height="540" alt="Caminhãozinho de papelão com rodas de tampinhas de garrafa, montado por uma criança" loading="lazy" decoding="async" />
+            <div class="corpo">
+              <h3>Caminhãozinho de papelão</h3>
+              <p>Um caminhão feito com caixa de papelão e rodas de tampinhas — a criança monta e depois brinca com ele.</p>
+              <p class="materiais"><strong>Materiais:</strong> papelão e tampinhas de garrafa.</p>
+            </div>
+          </article>
+          <article class="dentro-card">
+            <picture>
+              <source type="image/webp" srcset="assets/depois-carrinho.webp" />
+              <img src="assets/depois-carrinho.jpg" width="800" height="600" alt="Carrinho artesanal de papelão pronto, com rodas de tampinhas coloridas, nas mãos de uma criança" loading="lazy" decoding="async" />
+            </picture>
+            <div class="corpo">
+              <h3>Carrinho de papelão</h3>
+              <p>Um carrinho de papelão com rodas de tampinhas coloridas, pronto para brincar.</p>
+              <p class="materiais"><strong>Materiais:</strong> papelão e tampinhas coloridas.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -961,59 +1103,6 @@
       </div>
     </section>
 
-    <!-- 5b. Como funciona? -->
-    <section id="como-funciona">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Como funciona?</h2>
-        </div>
-        <div class="grid-why">
-          <article class="why-card">
-            <div class="why-icon y"><span class="num">1</span></div>
-            <div>
-              <h3>Você realiza a compra.</h3>
-            </div>
-          </article>
-          <article class="why-card">
-            <div class="why-icon o"><span class="num">2</span></div>
-            <div>
-              <h3>Recebe acesso ao conteúdo digital.</h3>
-            </div>
-          </article>
-          <article class="why-card">
-            <div class="why-icon b"><span class="num">3</span></div>
-            <div>
-              <h3>Escolhe uma videoaula ou atividade.</h3>
-            </div>
-          </article>
-          <article class="why-card">
-            <div class="why-icon y"><span class="num">4</span></div>
-            <div>
-              <h3>Separa os materiais com a ajuda de um responsável.</h3>
-            </div>
-          </article>
-          <article class="why-card">
-            <div class="why-icon o"><span class="num">5</span></div>
-            <div>
-              <h3>A criança começa a construir, brincar e criar!</h3>
-            </div>
-          </article>
-        </div>
-        <p><strong>Importante:</strong> atividades que envolvam ferramentas, componentes eletrônicos ou materiais potencialmente perigosos devem ser feitas somente com a supervisão de um adulto.</p>
-      </div>
-    </section>
-
-    <!-- 5c. Seu acesso é vitalício! -->
-    <section id="vitalicio">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Seu acesso é vitalício!</h2>
-        </div>
-        <p>Comprou uma vez, pode acessar o material novamente sempre que quiser, conforme as condições da plataforma de entrega.</p>
-        <p>Não é assinatura e não existem mensalidades.</p>
-      </div>
-    </section>
-
     <!-- 6. Planos -->
     <section id="planos">
       <div class="wrap">
@@ -1079,6 +1168,59 @@
         </div>
       </div>
     </section>
+    <!-- 6c. Como funciona? -->
+    <section id="como-funciona">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como funciona?</h2>
+        </div>
+        <div class="grid-why">
+          <article class="why-card">
+            <div class="why-icon y"><span class="num">1</span></div>
+            <div>
+              <h3>Você realiza a compra.</h3>
+            </div>
+          </article>
+          <article class="why-card">
+            <div class="why-icon o"><span class="num">2</span></div>
+            <div>
+              <h3>Recebe acesso ao conteúdo digital.</h3>
+            </div>
+          </article>
+          <article class="why-card">
+            <div class="why-icon b"><span class="num">3</span></div>
+            <div>
+              <h3>Escolhe uma videoaula ou atividade.</h3>
+            </div>
+          </article>
+          <article class="why-card">
+            <div class="why-icon y"><span class="num">4</span></div>
+            <div>
+              <h3>Separa os materiais com a ajuda de um responsável.</h3>
+            </div>
+          </article>
+          <article class="why-card">
+            <div class="why-icon o"><span class="num">5</span></div>
+            <div>
+              <h3>A criança começa a construir, brincar e criar!</h3>
+            </div>
+          </article>
+        </div>
+        <p><strong>Importante:</strong> atividades que envolvam ferramentas, componentes eletrônicos ou materiais potencialmente perigosos devem ser feitas somente com a supervisão de um adulto.</p>
+      </div>
+    </section>
+
+    <!-- 6d. Seu acesso é vitalício! -->
+    <section id="vitalicio">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Seu acesso é vitalício!</h2>
+        </div>
+        <p>Comprou uma vez, pode acessar o material novamente sempre que quiser, conforme as condições da plataforma de entrega.</p>
+        <p>Não é assinatura e não existem mensalidades.</p>
+      </div>
+    </section>
+
     <!-- 7. FAQ -->
     <section id="faq">
       <div class="wrap">
@@ -1185,6 +1327,36 @@
       </div>
     </footer>
 
+    <script>
+      // Setas do carrossel de modelos (só no desktop, via CSS).
+      // No celular, o carrossel desliza com o dedo (scroll-snap).
+      (function () {
+        var track = document.getElementById('carrosselModelos');
+        if (!track) return;
+        var prev = document.querySelector('.carrossel-seta.prev');
+        var next = document.querySelector('.carrossel-seta.next');
+        function cardStep() {
+          var card = track.querySelector('.modelo-card');
+          return card ? card.getBoundingClientRect().width + 14 : 320;
+        }
+        function updateArrows() {
+          var canScroll = track.scrollWidth > track.clientWidth + 4;
+          var show = canScroll && window.matchMedia('(min-width: 720px)').matches;
+          [prev, next].forEach(function (b) { if (b) b.style.display = show ? '' : 'none'; });
+          if (prev) prev.disabled = track.scrollLeft <= 4;
+          if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        }
+        [prev, next].forEach(function (btn) {
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            track.scrollBy({ left: cardStep() * Number(btn.getAttribute('data-dir')), behavior: 'smooth' });
+          });
+        });
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        updateArrows();
+      })();
+    </script>
     <!-- CTA fixo (aparece ao rolar, no celular) -->
     <div class="sticky-cta" id="stickyCta" aria-hidden="true">
       <div class="sp"><span class="new">R$ 19,90</span></div>
