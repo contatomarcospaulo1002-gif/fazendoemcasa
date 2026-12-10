@@ -1478,14 +1478,45 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.35;
 }
 
+.wa-rail {
+  display: flex;
+  gap: .8rem;
+  margin-inline: -.2rem;
+  padding: .15rem .2rem .4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: .2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.wa-rail::-webkit-scrollbar { display: none; }
 .wa-card {
-  width: min(100%, 420px);
-  margin: 0 auto;
+  flex: 0 0 86%;
+  width: 86%;
+  max-width: 420px;
+  margin: 0;
+  scroll-snap-align: start;
   border-radius: 18px;
   overflow: hidden;
   background: #efeae2;
   border: 1px solid rgba(7, 94, 84, .18);
   box-shadow: var(--shadow);
+}
+@media (min-width: 900px) {
+  .wa-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .wa-card {
+    flex: none;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
 }
 .wa-top {
   display: flex;
@@ -1497,16 +1528,33 @@ p:last-child { margin-bottom: 0; }
   color: #fff;
 }
 .wa-avatar {
+  position: relative;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #dfe5e7;
-  color: #075e54;
+  overflow: hidden;
+  background: #c5ced1;
+  flex-shrink: 0;
+}
+.wa-avatar-blur {
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(circle at 30% 30%, #f7fafb 0 16%, transparent 17%),
+    radial-gradient(circle at 72% 58%, #64767d 0 20%, transparent 21%),
+    radial-gradient(circle at 42% 82%, #d5e0e3 0 14%, transparent 15%),
+    #a9b7bc;
+  filter: blur(4px);
+}
+.wa-initial {
+  position: relative;
+  z-index: 1;
+  color: #314046;
   font-weight: 800;
   font-size: 1.05rem;
-  flex-shrink: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
 }
 .wa-name {
   margin: 0;
@@ -1543,6 +1591,8 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.35;
   font-weight: 500;
 }
+.wa-msg p { margin: 0 0 .5rem; }
+.wa-msg p:last-child { margin-bottom: 0; }
 .wa-time {
   display: block;
   margin-top: .15rem;
@@ -1553,8 +1603,8 @@ p:last-child { margin-bottom: 0; }
   font-weight: 600;
 }
 .wa-note {
-  width: min(100%, 420px);
-  margin: .75rem auto 0;
+  max-width: 36rem;
+  margin: .85rem auto 0;
   text-align: center;
   font-size: .75rem;
   line-height: 1.4;
