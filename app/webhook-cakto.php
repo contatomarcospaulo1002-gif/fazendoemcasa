@@ -37,8 +37,11 @@ declare(strict_types=1);
  *   3. item.customer.email válido.
  * Só então o e-mail é ativado em app_users (insert ou update active=1).
  * Idempotente por id do pedido (app_webhook_log). Reembolso/chargeback do
- * mesmo produto desativa o e-mail. Itens que não são o bump do App são
- * ignorados (compra só do kit, por exemplo) — é o comportamento esperado.
+ * mesmo produto desativa o e-mail — mas só quando o próprio item do App
+ * está com status 'refunded'/'chargedback': numa entrega agrupada, o
+ * reembolso de outro produto da mesma compra não pode tirar o acesso
+ * ao App. Itens que não são o bump do App são ignorados (compra só do
+ * kit, por exemplo) — é o comportamento esperado.
  *
  * Respostas: 200 = recebido (processado ou ignorado, com o motivo em
  * `result`); 400 = corpo inválido; 401 = assinatura inválida; 405 = método
@@ -211,8 +214,20 @@ foreach ($items as $item) {
         : null;
     $itemStatus = (string) ($item['status'] ?? '');
 
-    // Validação do estado do pedido.
-    if ($event === 'purchase_approved' && !in_array($itemStatus, ['paid', 'approved'], true)) {
+    // Validação do estado do pedido (por item). Numa entrega agrupada
+    // (data = lista com todos os produtos da compra), cada item tem o seu
+    // próprio status: um reembolso só do kit traz o item do kit como
+    // 'refunded' e o item do App continua 'paid' — sem esta verificação
+    // por item, o App seria desativado mesmo sem ter sido reembolsado.
+    // Status da Cakto (docs.cakto.com.br/conceitos/webhooks): paid,
+    // refunded, chargedback, entre outros; o campo vem em todos os eventos.
+    $statusOk = match ($event) {
+        'purchase_approved' => in_array($itemStatus, ['paid', 'approved'], true),
+        'refund' => $itemStatus === 'refunded',
+        'chargeback' => $itemStatus === 'chargedback',
+        default => false,
+    };
+    if (!$statusOk) {
         app28_webhook_log($event, $itemOrderId, $itemEmail, $itemProduct, 'ignored_status', $sigFlag . ' status=' . $itemStatus);
         $firstResult ??= 'ignored_status';
         continue;
