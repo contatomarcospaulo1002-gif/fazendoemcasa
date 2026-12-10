@@ -547,6 +547,140 @@
       }
       .depoimento blockquote { margin: 0 0 10px; font-weight: 600; color: var(--ink-soft); }
       .depoimento .autor { font-weight: 800; color: var(--navy); font-size: 0.9rem; }
+/* ---------- Planos ---------- */
+.planos-grid {
+  display: grid; grid-template-columns: 1fr; gap: 18px;
+  max-width: 860px; margin: 0 auto;
+}
+@media (min-width: 720px) {
+  .planos-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+.plano {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  padding: 26px 22px; position: relative;
+  box-shadow: 0 8px 22px rgba(18, 58, 109, 0.08);
+  display: flex; flex-direction: column;
+}
+.plano-destaque {
+  border: 3px solid var(--yellow);
+  box-shadow: 0 18px 40px rgba(18, 58, 109, 0.16);
+}
+.plano .selo-plano {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  background: var(--orange); color: #fff;
+  font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 0.82rem;
+  letter-spacing: 0.05em; padding: 6px 14px; border-radius: 999px;
+  border: 2px solid #fff; box-shadow: 0 6px 16px rgba(18, 58, 109, 0.25);
+  white-space: nowrap;
+}
+.plano h3 {
+  font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.35rem;
+  color: var(--navy); margin: 4px 0 2px; text-align: center; line-height: 1.2;
+}
+.plano .plano-sub {
+  text-align: center; color: var(--ink-soft); font-weight: 700;
+  font-size: 0.95rem; margin: 0 0 14px;
+}
+.plano .preco {
+  text-align: center; font-family: "Baloo 2", sans-serif; font-weight: 800;
+  color: var(--green-dark); font-size: 2.6rem; line-height: 1; margin: 0 0 2px;
+}
+.plano .preco small { font-size: 1.2rem; vertical-align: top; }
+.plano .preco-vez {
+  text-align: center; font-weight: 800; color: var(--ink-soft);
+  font-size: 0.9rem; margin: 0 0 18px;
+}
+.plano ul { list-style: none; margin: 0 0 20px; padding: 0; flex: 1; }
+.plano li {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-weight: 700; padding: 6px 0; font-size: 0.98rem;
+}
+.plano li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.plano li.sim svg { color: var(--green); }
+.plano li.nao { color: #9aa8b8; }
+.plano li.nao svg { color: #c3ccd6; }
+.plano .cta { margin-top: auto; }
+.plano .cta-secundario {
+  background: #fff; color: var(--navy);
+  border: 3px solid var(--navy); box-shadow: none;
+}
+.plano .cta-secundario:active { transform: translateY(2px); box-shadow: none; }
+.plano .nota-pendente {
+  text-align: center; font-size: 0.85rem; font-weight: 700;
+  color: var(--ink-soft); margin: 12px 0 0;
+}
+
+/* ---------- 9 bônus ---------- */
+.bonus-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 720px) { .bonus-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+@media (min-width: 1024px) { .bonus-grid { grid-template-columns: repeat(3, 1fr); } }
+.bonus-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 6px 18px rgba(18, 58, 109, 0.07);
+  display: flex; flex-direction: column;
+}
+.bonus-card .capa { padding: 18px 14px 14px; text-align: center; }
+.bonus-card .capa .bnum {
+  display: inline-block; font-family: "Baloo 2", sans-serif; font-weight: 800;
+  font-size: 0.78rem; letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.bonus-card .capa svg { width: 40px; height: 40px; display: block; margin: 0 auto 8px; }
+.bonus-card .capa .ctitulo {
+  font-family: "Baloo 2", sans-serif; font-weight: 800;
+  font-size: 1.02rem; line-height: 1.2;
+}
+.bonus-card .capa.c-navy { background: var(--navy); color: #fff; }
+.bonus-card .capa.c-orange { background: var(--orange); color: #fff; }
+.bonus-card .capa.c-green { background: var(--green); color: #fff; }
+.bonus-card .capa.c-yellow { background: var(--yellow); color: var(--navy); }
+.bonus-card .capa.c-yellow .bnum { background: rgba(18, 58, 109, 0.12); border-color: rgba(18, 58, 109, 0.35); }
+.bonus-card .corpo { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.bonus-card .corpo p { margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; flex: 1; }
+.bonus-card .corpo a { font-weight: 800; color: var(--navy); text-decoration: none; font-size: 0.92rem; }
+.bonus-card .corpo a:hover { text-decoration: underline; }
+.bonus-nota {
+  text-align: center; color: var(--ink-soft); font-weight: 700;
+  font-size: 0.95rem; max-width: 560px; margin: 22px auto 0;
+}
+
+/* ---------- Garantia ---------- */
+.garantia { max-width: 680px; margin: 0 auto; text-align: center; }
+.garantia .selo-garantia {
+  width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%;
+  background: var(--yellow); border: 3px dashed var(--orange);
+  display: grid; place-items: center;
+  box-shadow: 0 10px 26px rgba(18, 58, 109, 0.18);
+}
+.garantia .selo-garantia .sg-num {
+  font-family: "Baloo 2", sans-serif; font-weight: 800;
+  font-size: 2.1rem; line-height: 1; color: var(--navy);
+}
+.garantia .selo-garantia .sg-txt {
+  font-family: "Baloo 2", sans-serif; font-weight: 800;
+  font-size: 0.85rem; letter-spacing: 0.05em; color: var(--navy);
+}
+.garantia p { color: var(--ink-soft); font-weight: 600; font-size: 1rem; margin: 0; }
+
+/* ---------- Barra fixa também no desktop ---------- */
+/* A regra antiga (mais acima no <style>) esconde a barra em >=720px.
+   Estas regras vêm depois no ficheiro e vencem: a barra passa a aparecer
+   como uma pílula flutuante centrada, sem quebrar o layout. */
+@media (min-width: 720px) {
+  .sticky-cta {
+    display: flex;
+    left: 50%; right: auto;
+    width: min(560px, calc(100% - 32px));
+    bottom: 16px;
+    border: 2px solid var(--line); border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(18, 58, 109, 0.25);
+    padding: 10px 14px;
+    transform: translate(-50%, 140%);
+  }
+  .sticky-cta.show { transform: translate(-50%, 0); }
+  footer { padding-bottom: 120px; }
+}
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         * { transition: none !important; }
@@ -715,15 +849,115 @@
     </section>
     -->
 
-    <!-- 5. Bônus -->
+    <!-- 5. Bônus — só no Plano Completo -->
     <section id="bonus">
       <div class="wrap">
-        <div class="bonus">
-          <span class="tag">E TEM MAIS!</span>
-          <h2>Bônus — Lista de Materiais por Projeto</h2>
-          <p>Uma lista para consultar os materiais necessários antes de começar cada construção.</p>
-          <p>Mais organização e menos tempo procurando o que utilizar.</p>
+        <div class="sec-head">
+          <h2>SÓ NO PLANO COMPLETO — e ainda leva 9 bônus de presente</h2>
+          <p>Guias, curiosidades, mágicas, diplomas e piadas — tudo em PDF, para aproveitar muito além das videoaulas.</p>
         </div>
+        <div class="bonus-grid">
+          <article class="bonus-card">
+            <div class="capa c-navy">
+              <span class="bnum">BÔNUS 1</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 4h6"/><circle cx="9.5" cy="13" r="0.6" fill="currentColor"/><circle cx="14.5" cy="13" r="0.6" fill="currentColor"/><path d="M9 18h6"/></svg>
+              <div class="ctitulo">Guia da Robótica para Iniciantes</div>
+            </div>
+            <div class="corpo">
+              <p>O primeiro passo para construir robôs: o que é um robô, as 4 partes dele e 5 projetos para começar.</p>
+              <a href="bonus/01-guia-robotica-para-iniciantes.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-orange">
+              <span class="bnum">BÔNUS 2</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+              <div class="ctitulo">Guia de Materiais e Ferramentas</div>
+            </div>
+            <div class="corpo">
+              <p>Para que serve cada material, o que a criança pode usar e o que é só de adulto — e como organizar a caixa do inventor.</p>
+              <a href="bonus/02-guia-materiais-e-ferramentas.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-green">
+              <span class="bnum">BÔNUS 3</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <div class="ctitulo">Guia para Resolver Problemas</div>
+            </div>
+            <div class="corpo">
+              <p>O método do inventor em 5 passos e a solução para os problemas mais comuns: motor parado, roda travada, cola que não segura e mais.</p>
+              <a href="bonus/03-guia-para-resolver-problemas.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-yellow">
+              <span class="bnum">BÔNUS 4</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+              <div class="ctitulo">100 Curiosidades da Engenharia</div>
+            </div>
+            <div class="corpo">
+              <p>100 fatos reais sobre pontes, prédios, robôs, aviões, trens e invenções — para impressionar todo mundo.</p>
+              <a href="bonus/04-100-curiosidades-da-engenharia.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-navy">
+              <span class="bnum">BÔNUS 5</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg>
+              <div class="ctitulo">Diplomas do Pequeno Inventor</div>
+            </div>
+            <div class="corpo">
+              <p>3 diplomas para imprimir e preencher: primeiro projeto, projeto mais criativo e inventor que nunca desiste.</p>
+              <a href="bonus/05-diplomas-do-pequeno-inventor.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-orange">
+              <span class="bnum">BÔNUS 6</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.2-.7-1.5.2-3.3 2-3.3H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"/></svg>
+              <div class="ctitulo">100 Atividades Criativas</div>
+            </div>
+            <div class="corpo">
+              <p>100 ideias para desenhar, construir, brincar e inventar — sem tela e sem gastar quase nada.</p>
+              <a href="bonus/06-100-atividades-criativas.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-green">
+              <span class="bnum">BÔNUS 7</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21L18 9"/><path d="M18 3l.9 2.6 2.6.9-2.6.9L18 10l-.9-2.6-2.6-.9z"/></svg>
+              <div class="ctitulo">100 Truques de Mágica</div>
+            </div>
+            <div class="corpo">
+              <p>100 truques simples e de verdade — moedas, lenços, papel, copos, elásticos e números — para apresentar à família.</p>
+              <a href="bonus/07-100-truques-de-magica.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-yellow">
+              <span class="bnum">BÔNUS 8</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="15" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg>
+              <div class="ctitulo">27 Mágicas com Cartas</div>
+            </div>
+            <div class="corpo">
+              <p>27 truques com um baralho comum — quase todos automáticos, sem habilidade especial.</p>
+              <a href="bonus/08-27-magicas-com-cartas.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+          <article class="bonus-card">
+            <div class="capa c-navy">
+              <span class="bnum">BÔNUS 9</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"/><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg>
+              <div class="ctitulo">Piadas Infantis</div>
+            </div>
+            <div class="corpo">
+              <p>50 piadas limpas e engraçadas para contar para a família e os amigos.</p>
+              <a href="bonus/09-piadas-infantis.pdf" target="_blank" rel="noopener">Abrir o PDF →</a>
+            </div>
+          </article>
+        </div>
+        <p class="bonus-nota">Os 9 bônus estão incluídos no Plano Completo (R$ 19,90), sem custo extra. Os arquivos em PDF abrem no celular, tablet ou computador.</p>
       </div>
     </section>
 
@@ -780,40 +1014,71 @@
       </div>
     </section>
 
-    <!-- 6. Oferta -->
-    <section id="oferta">
+    <!-- 6. Planos -->
+    <section id="planos">
       <div class="wrap">
-        <div class="offer">
-          <h2>Entre para a Oficina de Férias!</h2>
-          <p class="ages">Para crianças de 5 a 11 anos, com acompanhamento de um responsável, desde que compatível com os projetos.</p>
-          <p>Mais de 20 videoaulas, PDFs de atividades e ideias para transformar materiais simples em momentos criativos.</p>
-          <div class="offer-headline">ACESSO COMPLETO À OFICINA POR APENAS R$ 19,90</div>
-          <div class="price-new"><small>R$</small> 19,90</div>
-          <p class="price-once">R$ 19,90 — PAGAMENTO ÚNICO</p>
-          <div class="cta-zone">
-            <!-- CHECKOUT: link do checkout da Cakto -->
+        <div class="sec-head">
+          <h2>Escolha o seu plano</h2>
+          <p>Dois jeitos de entrar na Oficina — o Completo leva tudo, inclusive os 9 bônus.</p>
+        </div>
+        <div class="planos-grid">
+          <article class="plano">
+            <h3>Plano Básico</h3>
+            <p class="plano-sub">Só os projetos em PDF + fichas visuais</p>
+            <div class="preco"><small>R$</small> 10</div>
+            <p class="preco-vez">Pagamento único</p>
+            <ul>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Projetos em PDF: atividades, desenhos para colorir e jogos</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Lista de materiais por projeto</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Acesso vitalício</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Garantia de 7 dias</li>
+              <li class="nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Mais de 20 videoaulas com o passo a passo</li>
+              <li class="nao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>9 bônus exclusivos</li>
+            </ul>
+            <!-- PENDENTE: sem checkout na Cakto ainda. Não trocar o href até o produto Básico (R$ 10) existir. -->
+            <a class="cta cta-secundario" href="#planos" data-checkout-pendente>QUERO O PLANO BÁSICO</a>
+            <p class="nota-pendente">O checkout do Plano Básico ainda será criado na Cakto — o botão será ligado assim que o produto existir.</p>
+          </article>
+          <article class="plano plano-destaque">
+            <span class="selo-plano">MAIS ESCOLHIDO</span>
+            <h3>Plano Completo</h3>
+            <p class="plano-sub">Tudo da Oficina + 9 bônus</p>
+            <div class="preco"><small>R$</small> 19,90</div>
+            <p class="preco-vez">Pagamento único</p>
+            <ul>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Mais de 20 videoaulas com o passo a passo</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>PDFs de atividades, desenhos para colorir e jogos</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Lista de materiais por projeto</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>9 bônus exclusivos (guias, curiosidades, mágicas, diplomas e piadas)</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Acesso vitalício</li>
+              <li class="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Garantia de 7 dias</li>
+            </ul>
             <a class="cta" href="https://pay.cakto.com.br/c3iw934_1417333" data-checkout>
-              QUERO ACESSAR A OFICINA AGORA!
+              QUERO O PLANO COMPLETO
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <div class="cta-note">
-              <span>Acesso vitalício • Garantia de 7 dias • Compra segura</span>
-            </div>
-          <div class="garantia-badge">
-            <p class="gb-main">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              Garantia de 7 dias: se não gostar, devolvemos seu dinheiro
-            </p>
-            <p class="gb-extra">
-              <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg> Acesso imediato</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M3 3l18 18"/></svg> Sem impressora</span>
-            </p>
-          </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- 6b. Garantia -->
+    <section id="garantia">
+      <div class="wrap">
+        <div class="garantia">
+          <div class="selo-garantia" role="img" aria-label="Selo de garantia de 7 dias">
+            <div>
+              <div class="sg-num">7 DIAS</div>
+              <div class="sg-txt">GARANTIA TOTAL</div>
+            </div>
+          </div>
+          <div class="sec-head">
+            <h2>Risco zero: garantia de 7 dias</h2>
+          </div>
+          <p>Abra o material, monte um projeto com seu filho. Se nos primeiros 7 dias você achar que não valeu a pena, é só pedir o reembolso. Simples assim — você não perde nada por tentar.</p>
+        </div>
+      </div>
+    </section>
     <!-- 7. FAQ -->
     <section id="faq">
       <div class="wrap">
@@ -821,6 +1086,12 @@
           <h2>Perguntas frequentes</h2>
         </div>
         <div class="faq">
+          <details open>
+            <summary>Qual é a diferença entre o Plano Básico e o Plano Completo?
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="answer"><p>O Plano Básico (R$ 10) inclui os projetos em PDF com as fichas visuais e a lista de materiais, com acesso vitalício. O Plano Completo (R$ 19,90) inclui tudo do Básico, mais as 20+ videoaulas com o passo a passo e os 9 bônus exclusivos.</p></div>
+          </details>
           <details open>
             <summary>Quantas videoaulas estão incluídas?
               <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
