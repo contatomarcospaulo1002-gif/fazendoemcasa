@@ -2160,3 +2160,10 @@ p.seller:last-child { margin-bottom: 0; }
 @media (min-width: 900px) {
   .nav-mobile-label { display: inline; }
 }
+
+/* Página nova (2026-12-10): 3 passos antes das 4 semanas e botão depois dos depoimentos */
+.steps-intro { max-width: 44rem; }
+.section-head-sub { margin-top: 2.75rem; margin-bottom: 1.75rem; }
+.section-head-sub h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); margin-bottom: .5rem; }
+#para-voce .check-list { max-width: 44rem; }
+#depoimentos .cta-row { justify-content: center; margin-top: 1.75rem; }
