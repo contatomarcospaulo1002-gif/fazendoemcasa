@@ -756,6 +756,21 @@
       .dentro-card p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
       .dentro-card .materiais { margin-top: 10px; font-size: 0.9rem; }
       .dentro-card .materiais strong { color: var(--navy); }
+      .dentro-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+      .dentro-meta span {
+        background: var(--navy); color: #fff; font-weight: 800; font-size: 0.8rem;
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .dentro-card .foto-pendente {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+        aspect-ratio: 4 / 3; padding: 18px; text-align: center;
+        background: repeating-linear-gradient(45deg, #eef4fb 0 14px, #e2ecf7 14px 28px);
+        border-bottom: 2px dashed var(--line); color: var(--navy);
+      }
+      .dentro-card .foto-pendente svg { width: 34px; height: 34px; }
+      .dentro-card .foto-pendente strong { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; }
+      .dentro-card .foto-pendente span { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+      .dentro-card .aprende { margin-top: 10px; font-size: 0.9rem; }
     </style>
   </head>
   <body>
@@ -913,6 +928,20 @@
               <h3>Carrinho de papelão</h3>
               <p>Um carrinho de papelão com rodas de tampinhas coloridas, pronto para brincar.</p>
               <p class="materiais"><strong>Materiais:</strong> papelão e tampinhas coloridas.</p>
+            </div>
+          </article>
+          <article class="dentro-card">
+            <div class="foto-pendente" role="img" aria-label="Foto da Garrafa Voadora pronta — foto real por enviar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <strong>Foto do projeto em breve</strong>
+              <span>Foto real da Garrafa Voadora pronta — a enviar</span>
+            </div>
+            <div class="corpo">
+              <h3>Garrafa Voadora</h3>
+              <p class="dentro-meta"><span>Médio</span><span>40 minutos</span><span>7+ com supervisão</span></p>
+              <p><strong>A missão:</strong> transformar uma garrafa PET num lançador e pôr a hélice para voar — puxou o barbante, girou, decolou.</p>
+              <p class="materiais"><strong>Materiais:</strong> garrafa PET pequena com tampa, 2 palitos de picolé, palito de churrasco sem ponta, barbante (1 metro), argola de tampinha e fita.</p>
+              <p class="aprende"><strong>O que a criança aprende:</strong> sustentação — a hélice empurra o ar para baixo e é isso que faz ela subir; rotação — o puxão do barbante se transforma no giro da hélice; pás inclinadas — a inclinação das pás muda o jeito que ela voa.</p>
             </div>
           </article>
         </div>
