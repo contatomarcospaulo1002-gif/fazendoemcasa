@@ -7,7 +7,7 @@
   var settingsLinks = document.querySelectorAll("a[data-cookie-settings]");
   var pixelLoaded = false;
   var trackingAllowed = false;
-  var pageViewSent = false;
+  var landingEventsSent = false;
   // Só a /28-dias-br/ marca o <html> com este atributo. Sem ele, o Pixel
   // continua esperando o aceite (páginas em que o consentimento é obrigatório).
   var pixelNoticeOnly = document.documentElement.getAttribute("data-pixel-notice") === "informational";
@@ -18,17 +18,62 @@
   function setConsent(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
+  function syncCookieSpace() {
+    var cookieH = 0;
+    if (banner && !banner.hidden) cookieH = banner.offsetHeight;
+    var sticky = document.getElementById("sticky-cta");
+    var stickyH = 0;
+    if (sticky && !sticky.hidden && window.getComputedStyle(sticky).display !== "none") {
+      stickyH = sticky.offsetHeight;
+    }
+    if (sticky) sticky.style.bottom = cookieH ? cookieH + "px" : "";
+    var total = cookieH + stickyH;
+    document.body.style.paddingBottom = total ? total + "px" : "";
+  }
   function showBanner() {
     if (banner) {
       banner.hidden = false;
       banner.setAttribute("aria-hidden", "false");
     }
+    syncCookieSpace();
   }
   function hideBanner() {
     if (banner) {
       banner.hidden = true;
       banner.setAttribute("aria-hidden", "true");
     }
+    syncCookieSpace();
+  }
+  function blocksCookieBar(el) {
+    if (!el) return false;
+    var rect = el.getBoundingClientRect();
+    return rect.bottom > window.innerHeight - 48 && rect.top < window.innerHeight;
+  }
+  function heroCtaCovered() {
+    return blocksCookieBar(document.querySelector(".btn-hero")) || blocksCookieBar(document.querySelector(".hero .trust-row"));
+  }
+  function scheduleNotice() {
+    var revealed = false;
+    function reveal() {
+      if (revealed || getConsent()) return;
+      if (heroCtaCovered()) return;
+      revealed = true;
+      showBanner();
+    }
+    window.addEventListener("scroll", reveal, { passive: true });
+    window.addEventListener("resize", function () {
+      if (!revealed) reveal();
+      syncCookieSpace();
+    });
+    window.setTimeout(reveal, 1200);
+    var sticky = document.getElementById("sticky-cta");
+    if (sticky && window.MutationObserver) {
+      new MutationObserver(syncCookieSpace).observe(sticky, {
+        attributes: true,
+        attributeFilter: ["hidden"]
+      });
+    }
+    window.addEventListener("scroll", syncCookieSpace, { passive: true });
   }
 
   function deleteMetaCookies() {
@@ -102,6 +147,17 @@
     deleteMetaCookies();
   }
 
+  function trackLandingEvents() {
+    if (landingEventsSent || typeof fbq !== "function") return;
+    landingEventsSent = true;
+    fbq("track", "PageView");
+    fbq("track", "ViewContent", {
+      content_name: "28 Dias em Casa",
+      value: 19.90,
+      currency: "BRL"
+    });
+  }
+
   function loadPixel() {
     trackingAllowed = true;
     if (pixelLoaded) {
@@ -109,16 +165,12 @@
         guardFbq();
         if (typeof fbq === "function") {
           fbq("consent", "grant");
-          if (!pageViewSent) {
-            fbq("track", "PageView");
-            pageViewSent = true;
-          }
+          trackLandingEvents();
         }
       } catch (e) {}
       return;
     }
     pixelLoaded = true;
-    pageViewSent = true;
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
       n = f.fbq = function () {
@@ -141,7 +193,7 @@
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     fbq("set", "autoConfig", false, PIXEL_ID);
     fbq("init", PIXEL_ID);
-    fbq("track", "PageView");
+    trackLandingEvents();
   }
 
   window.hasTrackingConsent = function () {
@@ -153,7 +205,7 @@
   if (pixelNoticeOnly) {
     loadPixel();
     if (consent) hideBanner();
-    else showBanner();
+    else scheduleNotice();
   } else if (consent === "accepted") {
     hideBanner();
     loadPixel();
@@ -211,6 +263,21 @@
     );
   });
 
-  // /28-dias-br/: init e PageView disparam na abertura, uma vez.
-  // O Ok do aviso só esconde o banner e não envia outro PageView.
+  var checkoutSeen = [];
+  document.querySelectorAll("a").forEach(function (link) {
+    var href = link.getAttribute("href") || "";
+    var isCheckout = link.hasAttribute("data-checkout") || href.indexOf("pay.cakto.com.br/mx9vmiw_1437643") !== -1;
+    if (!isCheckout || checkoutSeen.indexOf(link) !== -1) return;
+    checkoutSeen.push(link);
+    link.addEventListener("click", function () {
+      if (typeof fbq !== "function") return;
+      try {
+        fbq("track", "InitiateCheckout", { value: 19.90, currency: "BRL" });
+      } catch (e) {}
+    });
+  });
+
+  // /28-dias-br/: init, PageView e ViewContent disparam uma vez na abertura.
+  // InitiateCheckout dispara no clique do checkout, sem segurar a navegação.
+  // O Ok do aviso só esconde a faixa.
 })();
