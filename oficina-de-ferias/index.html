@@ -744,25 +744,25 @@
       }
 
       /* ---------- Veja por dentro ---------- */
-      .dentro-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-      @media (min-width: 720px) { .dentro-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+      .dentro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      @media (min-width: 720px) { .dentro-grid { grid-template-columns: 1fr 1fr; gap: 14px; } }
       .dentro-card {
         background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
         overflow: hidden; box-shadow: 0 10px 26px rgba(18, 58, 109, 0.12);
       }
       .dentro-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%; }
-      .dentro-card .corpo { padding: 10px 14px 12px; }
+      .dentro-card .corpo { padding: 8px 10px 10px; }
       .dentro-card h3 {
         font-family: "Baloo 2", sans-serif; font-weight: 800; color: var(--navy);
-        font-size: 1.05rem; margin: 0 0 6px; line-height: 1.2;
+        font-size: 0.92rem; margin: 0 0 4px; line-height: 1.2;
       }
-      .dentro-card p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: 0.9rem; }
-      .dentro-card .materiais { margin-top: 10px; font-size: 0.9rem; }
+      .dentro-card p { margin: 0; color: var(--ink-soft); font-weight: 600; font-size: 0.8rem; }
+      .dentro-card .materiais { margin-top: 8px; font-size: 0.8rem; }
       .dentro-card .materiais strong { color: var(--navy); }
-      .dentro-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+      .dentro-meta { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
       .dentro-meta span {
-        background: var(--navy); color: #fff; font-weight: 800; font-size: 0.8rem;
-        padding: 4px 10px; border-radius: 999px;
+        background: var(--navy); color: #fff; font-weight: 800; font-size: 0.72rem;
+        padding: 3px 8px; border-radius: 999px;
       }
       .dentro-card .foto-pendente {
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -773,7 +773,7 @@
       .dentro-card .foto-pendente svg { width: 34px; height: 34px; }
       .dentro-card .foto-pendente strong { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; }
       .dentro-card .foto-pendente span { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
-      .dentro-card .aprende { margin-top: 10px; font-size: 0.9rem; }
+      .dentro-card .aprende { margin-top: 8px; font-size: 0.8rem; }
 
       /* ---------- Slider dos 5 projetos ---------- */
       .projetos-faixa { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 2px solid var(--line); box-shadow: 0 10px 26px rgba(18, 58, 109, 0.12); margin-bottom: 14px; }
