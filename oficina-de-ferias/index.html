@@ -777,6 +777,7 @@
       /* Card sozinho na última linha (ex.: Garrafa Voadora) ocupa a linha inteira, em vez de meia coluna com o lado vazio */
       @media (max-width: 1023px) {
         .dentro-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .dentro-card:last-child:nth-child(odd) > img { aspect-ratio: 4 / 3; object-fit: contain; background: linear-gradient(to right, #cfd1d6, #e5e5ea); }
         .dentro-card:last-child:nth-child(odd) .corpo { padding: 12px 14px 14px; }
         .dentro-card:last-child:nth-child(odd) h3 { font-size: 1.1rem; }
         .dentro-card:last-child:nth-child(odd) p,
