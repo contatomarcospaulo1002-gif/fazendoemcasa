@@ -774,6 +774,20 @@
       .dentro-card .foto-pendente strong { font-family: "Baloo 2", sans-serif; font-size: 1.05rem; }
       .dentro-card .foto-pendente span { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
       .dentro-card .aprende { margin-top: 8px; font-size: 0.8rem; }
+      /* Card sozinho na última linha (ex.: Garrafa Voadora) ocupa a linha inteira, em vez de meia coluna com o lado vazio */
+      @media (max-width: 1023px) {
+        .dentro-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .dentro-card:last-child:nth-child(odd) .corpo { padding: 12px 14px 14px; }
+        .dentro-card:last-child:nth-child(odd) h3 { font-size: 1.1rem; }
+        .dentro-card:last-child:nth-child(odd) p,
+        .dentro-card:last-child:nth-child(odd) .materiais,
+        .dentro-card:last-child:nth-child(odd) .aprende { font-size: 0.9rem; }
+      }
+      @media (min-width: 560px) and (max-width: 1023px) {
+        .dentro-card:last-child:nth-child(odd) { display: grid; grid-template-columns: 42% 1fr; }
+        .dentro-card:last-child:nth-child(odd) > img,
+        .dentro-card:last-child:nth-child(odd) > picture img { height: 100%; aspect-ratio: auto; }
+      }
 
       /* ---------- Slider dos 5 projetos ---------- */
       .projetos-faixa { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 2px solid var(--line); box-shadow: 0 10px 26px rgba(18, 58, 109, 0.12); margin-bottom: 14px; }
