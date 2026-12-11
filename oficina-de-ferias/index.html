@@ -204,6 +204,8 @@
       .why-icon.y { background: #fff3d1; color: #c98a00; }
       .why-icon.o { background: #ffe7d6; color: var(--orange); }
       .why-icon.b { background: #dcecfb; color: var(--navy); }
+      .why-thumb { flex: none; }
+      .why-thumb img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px; display: block; }
       .why-card h3 {
         font-family: "Baloo 2", "Baloo Fallback", sans-serif; font-size: 1.12rem; font-weight: 700;
         color: var(--navy); margin: 2px 0 4px; line-height: 1.2;
@@ -333,6 +335,8 @@
         .grid-build { grid-template-columns: repeat(4, 1fr); gap: 18px; }
         .grid-why { grid-template-columns: repeat(3, 1fr); }
         .why-card { flex-direction: column; }
+        .why-thumb { width: 100%; }
+        .why-thumb img { width: 100%; height: auto; aspect-ratio: 1; }
         .sticky-cta { display: none; }
         footer { padding-bottom: 48px; }
       }
@@ -1095,28 +1099,28 @@
         </div>
         <div class="grid-why">
           <article class="why-card">
-            <div class="why-icon y"><span class="num">1</span></div>
+            <div class="why-thumb"><picture><source type="image/webp" srcset="assets/img/cartao-invencoes-480.webp?v=20261211 480w" sizes="(max-width: 719px) 92px, 320px"><img src="assets/img/cartao-invencoes-480.jpg?v=20261211" width="480" height="480" alt="Ilustração: criança a construir um robô de papelão com rodas de tampinhas" loading="lazy" decoding="async"></picture></div>
             <div>
               <h3>Oficina de invenções</h3>
               <p>Mais de 20 videoaulas com projetos DIY, ensinando o passo a passo de diferentes construções e brinquedos.</p>
             </div>
           </article>
           <article class="why-card">
-            <div class="why-icon o"><span class="num">2</span></div>
+            <div class="why-thumb"><picture><source type="image/webp" srcset="assets/img/cartao-colorir-480.webp?v=20261211 480w" sizes="(max-width: 719px) 92px, 320px"><img src="assets/img/cartao-colorir-480.jpg?v=20261211" width="480" height="480" alt="Ilustração: desenho de foguetão para colorir com lápis de cor" loading="lazy" decoding="async"></picture></div>
             <div>
               <h3>Atividades para colorir</h3>
               <p>PDFs com desenhos (imprimir é opcional) e aproveitar momentos criativos.</p>
             </div>
           </article>
           <article class="why-card">
-            <div class="why-icon b"><span class="num">3</span></div>
+            <div class="why-thumb"><picture><source type="image/webp" srcset="assets/img/cartao-jogos-480.webp?v=20261211 480w" sizes="(max-width: 719px) 92px, 320px"><img src="assets/img/cartao-jogos-480.jpg?v=20261211" width="480" height="480" alt="Ilustração: duas crianças a jogar um jogo de tabuleiro" loading="lazy" decoding="async"></picture></div>
             <div>
               <h3>Jogos e brincadeiras</h3>
               <p>Materiais em PDF com propostas de jogos e atividades para variar a diversão.</p>
             </div>
           </article>
           <article class="why-card">
-            <div class="why-icon y"><span class="num">4</span></div>
+            <div class="why-thumb"><picture><source type="image/webp" srcset="assets/img/cartao-extras-480.webp?v=20261211 480w" sizes="(max-width: 719px) 92px, 320px"><img src="assets/img/cartao-extras-480.jpg?v=20261211" width="480" height="480" alt="Ilustração: criança com lupa, avião de papel e engrenagens" loading="lazy" decoding="async"></picture></div>
             <div>
               <h3>Atividades extras</h3>
               <p>Outros materiais complementares para ter mais opções de brincadeiras em casa.</p>
